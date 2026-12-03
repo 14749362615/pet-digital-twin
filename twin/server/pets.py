@@ -4,7 +4,7 @@ import json
 from typing import Any, Literal
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from PIL import Image, ImageFilter, ImageOps, ImageStat, UnidentifiedImageError
 from pydantic import Field
 
@@ -175,6 +175,26 @@ def photos(pet_id: str, user: User):
                 "SELECT * FROM photos WHERE pet_id=? ORDER BY created_at,id", (pet_id,)
             )
         ]
+
+
+@router.get("/pets/{pet_id}/portrait")
+def portrait(pet_id: str, user: User):
+    with connection() as db:
+        pet_for(db, user, pet_id)
+        first = require(db.execute(
+            "SELECT id FROM photos WHERE pet_id=? ORDER BY created_at,id LIMIT 1",
+            (pet_id,),
+        ).fetchone())
+    try:
+        with Image.open(base() / "photos" / pet_id / first["id"]) as original:
+            original.draft("RGB", (384, 384))
+            oriented = ImageOps.exif_transpose(original)
+            tile = ImageOps.fit(oriented.convert("RGB"), (192, 192), Image.Resampling.LANCZOS)
+            encoded = io.BytesIO()
+            tile.save(encoded, "JPEG", quality=86)
+    except FileNotFoundError as error:
+        raise HTTPException(404, "Photo not found") from error
+    return Response(encoded.getvalue(), media_type="image/jpeg", headers={"Cache-Control": "private, no-store"})
 
 
 @router.post("/pets/{pet_id}/photos", status_code=201)

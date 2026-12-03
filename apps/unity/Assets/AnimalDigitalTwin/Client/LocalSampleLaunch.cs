@@ -21,11 +21,13 @@ namespace AnimalTwin
             try
             {
 #if HABITAT_REVIEW
-                client.gameObject.AddComponent<NativeHomeReview>();
-                await client.Connect(address, account, password, rememberAddress: false);
-#else
-                await client.Connect(address, account, password);
+                if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("TWIN_REVIEW_FOCUS")))
+                    client.gameObject.AddComponent<NativeHomeReview>();
+                else
+                    client.gameObject.AddComponent<NativeFocusReview>();
 #endif
+                // A local demonstration can use a temporary port. Keep the user's normal login destination.
+                await client.Connect(address, account, password, rememberAddress: false);
             }
             catch (Exception e) { Debug.LogWarning(ClientErrors.ForDisplay(e, "本机示例账户连接失败。")); }
         }
