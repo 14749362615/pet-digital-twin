@@ -11,9 +11,10 @@ namespace AnimalTwin
         readonly List<PetCameraTarget> cameraTargets = new List<PetCameraTarget>();
         sealed class BodyInCamera
         {
-            public readonly Rect Footprint;
+            readonly Rect unitFootprint;
             public BodyInCamera(PetBehaviour actor) =>
-                Footprint = HabitatCameraFraming.StableFootprint(actor.Player.Library, actor.ObservationScale);
+                unitFootprint = HabitatCameraFraming.StableFootprint(actor.Player.Library, 1);
+            public Rect AtScale(float scale) => new Rect(unitFootprint.position * scale, unitFootprint.size * scale);
         }
         readonly ConditionalWeakTable<PetBehaviour, BodyInCamera> cameraBodies =
             new ConditionalWeakTable<PetBehaviour, BodyInCamera>();
@@ -85,7 +86,7 @@ namespace AnimalTwin
                         body = new BodyInCamera(actor);
                         cameraBodies.Add(actor, body);
                     }
-                    cameraTargets.Add(new PetCameraTarget(item.Key, actor.ObservationPosition, body.Footprint, actor.AwayFromHabitat));
+                    cameraTargets.Add(new PetCameraTarget(item.Key, actor.ObservationPosition, body.AtScale(actor.ObservationScale), actor.AwayFromHabitat));
                 }
                 var shot = framing.Frame(cameraTargets, selected, Time.unscaledTime < focusUntil, viewport.size, map);
                 center = shot.Center; size = shot.HalfHeight;

@@ -13,7 +13,15 @@ namespace AnimalTwin
         public string Facing => Player.Current?.direction ?? savedFacing;
         public SpriteRenderer VisibleSprite => doorPet && doorPet.enabled ? doorPet : sprite && sprite.enabled ? sprite : null;
         public bool AwayFromHabitat => Routine?.current == "outing" && !(doorPet && doorPet.enabled);
-        public float ObservationScale => Player ? Player.DisplayScale : 1f;
+        float? customScale;
+        float AtlasScale => Player ? Player.DisplayScale : 1f;
+        public float ObservationScale => customScale ?? AtlasScale;
+        public void SetDisplayScale(float absolute)
+        {
+            if (float.IsNaN(absolute) || float.IsInfinity(absolute)) return;
+            customScale = Mathf.Clamp(absolute, PetPlayer.MinDisplayScale, PetPlayer.MaxDisplayScale);
+            ResizePresentation();
+        }
         public Vector2 ObservationPosition => doorPet && doorPet.enabled ? doorPet.transform.position : transform.position;
         public IPetActivitySource ActivitySource { get; set; }
         public Action Changed;
@@ -93,6 +101,7 @@ namespace AnimalTwin
             clockStart = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             monotonicStart = Time.realtimeSinceStartupAsDouble;
             sprite = GetComponent<SpriteRenderer>();
+            ResizePresentation();
             foreach (var clip in Player.Library)
                 if (clip.actionId == "walk") walks[clip.direction] = clip;
                 else if (clip.actionId == "run") runs[clip.direction] = clip;
@@ -296,7 +305,13 @@ namespace AnimalTwin
         void OnDestroy()
         {
             Retire();
-            if (companionArt) { Destroy(companionArt.sprite.texture); Destroy(companionArt.sprite); Destroy(companionArt.gameObject); }
+            if (companionArt && companionArt.sprite)
+            {
+                var artwork = companionArt.sprite;
+                var texture = artwork.texture;
+                if (Application.isPlaying) { Destroy(artwork); Destroy(texture); }
+                else { DestroyImmediate(artwork); DestroyImmediate(texture); }
+            }
         }
     }
 }
