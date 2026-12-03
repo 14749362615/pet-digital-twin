@@ -68,7 +68,7 @@ namespace AnimalTwin
             }
             else if (scenario == "outside")
             {
-                Check(!dog.GetComponent<SpriteRenderer>().enabled && dog.ActivityText == "随家人外出", "Dog should be out");
+                Check(!dog.VisibleSprite && dog.ActivityText == "随家人外出", "Dog should be out");
                 client.FocusPet(dog.Id);
                 yield return new WaitForSecondsRealtime(3);
                 Check(client.CameraAnchorId == cat.Id && client.FramedPetCount == 1, "Camera stayed on an empty doorway");
@@ -76,13 +76,7 @@ namespace AnimalTwin
             }
             else
             {
-                Check(client.FramedPetCount == 2 && cat.Routine.current == "sleep" && dog.Routine.current == "sleep",
-                    "Both saved sleepers should be in frame");
-                while (cat.Player.Current?.actionId != "sleep" || dog.Player.Current?.actionId != "sleep")
-                {
-                    Check(Time.realtimeSinceStartupAsDouble < deadline, "Sleep portraits did not settle");
-                    yield return null;
-                }
+                Check(client.FramedPetCount == 2, "Both nearby pets should be in frame");
                 if (scenario == "standing")
                 {
                     foreach (var actor in new[] { cat, dog })
@@ -95,9 +89,26 @@ namespace AnimalTwin
                         Check(Time.realtimeSinceStartupAsDouble < deadline, "Stand-up transition did not finish");
                         yield return null;
                     }
+                    Check(Mathf.Abs(cat.ObservationPosition.y - dog.ObservationPosition.y) < .12f,
+                        "Standing size comparison requires the same ground level");
+                    var catHeight = Measure(cat);
+                    var dogHeight = Measure(dog);
+                    Check(catHeight >= 100 && dogHeight >= 135, "Standing pets should be larger than the previous release");
+                    Check(dogHeight / catHeight >= 1.3f && dogHeight / catHeight <= 1.65f,
+                        "The standing beagle and cat have implausible relative sizes");
                 }
-                var minHeight = (scenario == "standing" ? 72 : 32) * Screen.height / 720f;
-                Check(Measure(cat) >= minHeight && Measure(dog) >= minHeight, "Pet silhouette too small");
+                else
+                {
+                    Check(cat.Routine.current == "sleep" && dog.Routine.current == "sleep",
+                        "Both saved sleepers should resume their original activity");
+                    while (cat.Player.Current?.actionId != "sleep" || dog.Player.Current?.actionId != "sleep")
+                    {
+                        Check(Time.realtimeSinceStartupAsDouble < deadline, "Sleep poses did not settle");
+                        yield return null;
+                    }
+                    var minHeight = 32 * Screen.height / 720f;
+                    Check(Measure(cat) >= minHeight && Measure(dog) >= minHeight, "Sleeping silhouette too small");
+                }
             }
             yield return new WaitForEndOfFrame();
             NativeHomeReview.SaveScreenshot(Path.Combine(output, scenario + ".png"));
@@ -106,7 +117,8 @@ namespace AnimalTwin
         // Measure the opaque part of the current approved frame, excluding transparent atlas padding.
         float Measure(PetBehaviour pet)
         {
-            var sprite = pet.GetComponent<SpriteRenderer>().sprite;
+            var visible = pet.VisibleSprite;
+            var sprite = visible.sprite;
             var source = sprite.texture;
             var rect = sprite.rect;
             var copy = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32);
@@ -123,7 +135,7 @@ namespace AnimalTwin
                 {
                     if (pixels[i].a < 96) continue;
                     var pos = new Vector2(i % tile.width + .5f, i / tile.width + .5f);
-                    var point = pet.transform.TransformPoint((pos - sprite.pivot) / sprite.pixelsPerUnit);
+                    var point = visible.transform.TransformPoint((pos - sprite.pivot) / sprite.pixelsPerUnit);
                     Vector2 screen = cameraView.WorldToScreenPoint(point);
                     lo = Vector2.Min(lo, screen); hi = Vector2.Max(hi, screen);
                 }

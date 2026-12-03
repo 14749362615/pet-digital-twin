@@ -3,12 +3,19 @@ using UnityEngine;
 
 namespace AnimalTwin
 {
+    [Serializable] public sealed class FrameSilhouette
+    {
+        // Top-left coordinates of the opaque silhouette inside its untrimmed frame.
+        public int x, y, width, height;
+    }
+
     [Serializable] public sealed class ClipDefinition
     {
         public int schemaVersion, version, frameCount, frameWidth, frameHeight, columns, rows, loopCount, pixelsPerUnit;
         public string petId, actionId, direction, loopMode, startPose, endPose, atlasSha256;
         public float pivotX, pivotY, distancePerCycle;
         public int[] durationsMs;
+        public FrameSilhouette[] frames;
         public string[] allowedNext;
         [NonSerialized] public ClipLink Link;
         public string Key => actionId + "/" + direction;

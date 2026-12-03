@@ -13,6 +13,7 @@ namespace AnimalTwin
         public string Facing => Player.Current?.direction ?? savedFacing;
         public SpriteRenderer VisibleSprite => doorPet && doorPet.enabled ? doorPet : sprite && sprite.enabled ? sprite : null;
         public bool AwayFromHabitat => Routine?.current == "outing" && !(doorPet && doorPet.enabled);
+        public float ObservationScale => Player ? Player.DisplayScale : 1f;
         public Vector2 ObservationPosition => doorPet && doorPet.enabled ? doorPet.transform.position : transform.position;
         public IPetActivitySource ActivitySource { get; set; }
         public Action Changed;

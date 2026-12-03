@@ -26,10 +26,18 @@ namespace AnimalTwin
         readonly Dictionary<string, Atlas> entries = new Dictionary<string, Atlas>();
         readonly Dictionary<string, Task<Sprite[]>> downloads = new Dictionary<string, Task<Sprite[]>>();
         readonly WorldApi api;
+        readonly float displayScale;
         readonly CancellationTokenSource lifetime = new CancellationTokenSource();
         int counter;
         long totalBytes;
-        public AtlasStore(WorldApi api) { this.api = api; }
+        public AtlasStore(WorldApi api, float displayScale = 1f) { this.api = api; this.displayScale = displayScale; }
+
+        public static Sprite CreateFrame(Texture2D texture, ClipDefinition clip, int index, float displayScale)
+        {
+            // A per-pet display density keeps the authored ground pivot and both axes in proportion.
+            return Sprite.Create(texture, clip.FrameRect(index), new Vector2(clip.pivotX, clip.pivotY),
+                clip.pixelsPerUnit / displayScale, 0, SpriteMeshType.FullRect);
+        }
 
         public async Task<Sprite[]> Get(ClipDefinition clip)
         {
@@ -71,8 +79,7 @@ namespace AnimalTwin
                 var atlas = new Atlas { Texture = texture, Sprites = new Sprite[clip.frameCount],
                     LastUse = ++counter, Size = (long)width * height * 4 };
                 for (int i = 0; i < atlas.Sprites.Length; i++)
-                    atlas.Sprites[i] = Sprite.Create(texture, clip.FrameRect(i), new Vector2(clip.pivotX, clip.pivotY),
-                        clip.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                    atlas.Sprites[i] = CreateFrame(texture, clip, i, displayScale);
                 entries.Add(clip.Key, atlas);
                 totalBytes += atlas.Size;
                 texture = null;

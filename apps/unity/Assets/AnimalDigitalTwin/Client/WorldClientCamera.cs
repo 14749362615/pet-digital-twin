@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace AnimalTwin
@@ -8,6 +9,14 @@ namespace AnimalTwin
         enum CameraMode { Pets, Overview, Manual }
         readonly HabitatCameraFraming framing = new HabitatCameraFraming();
         readonly List<PetCameraTarget> cameraTargets = new List<PetCameraTarget>();
+        sealed class BodyInCamera
+        {
+            public readonly Rect Footprint;
+            public BodyInCamera(PetBehaviour actor) =>
+                Footprint = HabitatCameraFraming.StableFootprint(actor.Player.Library, actor.ObservationScale);
+        }
+        readonly ConditionalWeakTable<PetBehaviour, BodyInCamera> cameraBodies =
+            new ConditionalWeakTable<PetBehaviour, BodyInCamera>();
         CameraMode cameraMode;
         float focusUntil;
         public string CameraAnchorId { get; private set; }
@@ -70,7 +79,13 @@ namespace AnimalTwin
                 foreach (var item in residents)
                 {
                     var actor = item.Value;
-                    if (actor) cameraTargets.Add(new PetCameraTarget(item.Key, actor.ObservationPosition, actor.AwayFromHabitat));
+                    if (!actor) continue;
+                    if (!cameraBodies.TryGetValue(actor, out var body))
+                    {
+                        body = new BodyInCamera(actor);
+                        cameraBodies.Add(actor, body);
+                    }
+                    cameraTargets.Add(new PetCameraTarget(item.Key, actor.ObservationPosition, body.Footprint, actor.AwayFromHabitat));
                 }
                 var shot = framing.Frame(cameraTargets, selected, Time.unscaledTime < focusUntil, viewport.size, map);
                 center = shot.Center; size = shot.HalfHeight;

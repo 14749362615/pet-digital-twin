@@ -12,6 +12,7 @@ namespace AnimalTwin
         readonly List<Intent> intents = new List<Intent>();
         readonly Queue<ClipDefinition> route = new Queue<ClipDefinition>();
         public List<ClipDefinition> Library { get; private set; }
+        public float DisplayScale { get; private set; } = 1;
         public ClipDefinition Current { get; private set; }
         public event Action<ClipDefinition, int> FrameChanged;
         public event Action<ClipDefinition> Completed;
@@ -30,10 +31,13 @@ namespace AnimalTwin
         int cycles, activePriority;
         bool loading, finished = true, disposed;
         bool preloading;
-        public void Initialize(WorldApi api, List<ClipDefinition> library)
+        public static float ScaleForSpecies(string species) => species == "cat" ? 1.17f : species == "dog" ? 1.68f : 1f;
+
+        public void Initialize(WorldApi api, List<ClipDefinition> library, string species = null)
         {
             Library = library;
-            atlases = new AtlasStore(api);
+            DisplayScale = ScaleForSpecies(species);
+            atlases = new AtlasStore(api, DisplayScale);
             target = GetComponent<SpriteRenderer>();
         }
 

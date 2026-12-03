@@ -118,7 +118,7 @@ namespace AnimalTwin
                         PetBehaviour.Clearance * PetBehaviour.Clearance));
                 var player = obj.AddComponent<PetPlayer>();
                 var mind = obj.AddComponent<PetBehaviour>();
-                player.Initialize(api, clips);
+                player.Initialize(api, clips, manifest.species);
                 player.Message += message => { if (this) status = manifest.DisplayName + " · " + message; };
                 residents[p.pet_id] = mind;
                 mind.Changed = () => revision++;

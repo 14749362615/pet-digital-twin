@@ -51,13 +51,18 @@ def seed_world(client, species, scenario):
                                            else ("door_wait", "home.entry.mat", -8.75, -.75))
             elif scenario == "outside" and kind == "dog":
                 activity, target, x, y = "outing", "home.entry.mat", -8.75, -.75
+            elif scenario == "standing":
+                # Measure both approved standing sprites side by side on the same clear floorboard.
+                activity, target, x, y = "groom", "", (-4.25 if kind == "cat" else -1.75), -2.25
             elif scenario == "preview":
-                activity, target, x, y = (("watch", "home.window.sill", -4.25, -.75) if kind == "cat"
-                                           else ("rest", "home.bed.daybed", -5.75, -2.75))
+                # Start the disposable demo on one floor level, then let each animal continue its routine.
+                activity, target, x, y = (("groom", "", -4.25, -2.25) if kind == "cat"
+                                           else ("explore", "", -1.75, -2.25))
             else:
                 activity, target, x, y = (("sleep", "home.bed.quilt", -6.75, -.75) if kind == "cat"
                                            else ("sleep", "home.bed.daybed", -5.75, -2.75))
-            routine.update(current=activity, targetId=target, pending="", startedUtc=now-120, endsUtc=now+1200)
+            remaining = (75 if kind == "cat" else 60) if scenario == "preview" else 1200
+            routine.update(current=activity, targetId=target, pending="", startedUtc=now-120, endsUtc=now+remaining)
         pet.update(x=x, y=y, routine=routine)
     client.put("world", headers={"If-Match": result.headers["etag"]},
                json={"scene": "home", "pets": placements}).raise_for_status()
@@ -137,7 +142,7 @@ def main():
                 return
             for width, height, fps in ((1080, 720, 30), (1366, 768, 120)):
                 for scenario in ("sleep", "reopen", "standing", "far", "outside", "chain"):
-                    if scenario not in ("reopen", "standing"):
+                    if scenario != "reopen":
                         seed_world(client, species, scenario)
                     if scenario in ("sleep", "reopen"):
                         before = saved_activities(client)
