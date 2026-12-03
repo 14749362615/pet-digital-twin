@@ -11,6 +11,9 @@ namespace AnimalTwin
         public RoutineState Routine { get; private set; }
         public string Id { get; private set; }
         public string Facing => Player.Current?.direction ?? savedFacing;
+        public SpriteRenderer VisibleSprite => doorPet && doorPet.enabled ? doorPet : sprite && sprite.enabled ? sprite : null;
+        public bool AwayFromHabitat => Routine?.current == "outing" && !(doorPet && doorPet.enabled);
+        public Vector2 ObservationPosition => doorPet && doorPet.enabled ? doorPet.transform.position : transform.position;
         public IPetActivitySource ActivitySource { get; set; }
         public Action Changed;
         Func<long> clockOverride;
@@ -77,7 +80,7 @@ namespace AnimalTwin
                     if (travel.Count > 0 && point != null) return "正在前往" + point.label;
                     return "准备" + RoutineEngine.Label(Routine.pending);
                 }
-                return RoutineEngine.Label(Routine?.current);
+                return Routine?.current == "outing" ? "随家人外出" : RoutineEngine.Label(Routine?.current);
             }
         }
 

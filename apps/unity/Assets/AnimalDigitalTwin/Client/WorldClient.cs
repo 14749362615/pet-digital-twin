@@ -16,14 +16,11 @@ namespace AnimalTwin
         readonly Dictionary<string, PetBehaviour> residents = new Dictionary<string, PetBehaviour>();
         readonly Dictionary<string, string> problems = new Dictionary<string, string>();
         string email = "", password = "", address, scene, selected, status;
-        bool signedIn, busy, tracking, worldConflict;
+        bool signedIn, busy, worldConflict;
         bool quitting, allowQuit, discardOnNextClose;
         WorldState baseline;
         int generation, revision, savedRevision;
         float nextSave;
-        int viewportWidth, viewportHeight;
-        string framedScene;
-        float fitSize;
         Task saving;
         Vector2 detailsScroll;
 
@@ -56,7 +53,7 @@ namespace AnimalTwin
             try { await Refresh(); }
             catch { try { await api.SignOut(); } finally { ClearSession(); } throw; }
             signedIn = true;
-            FrameViewport();
+            ResetObservationCamera();
             if (rememberAddress) PlayerPrefs.SetString(ServerPreference.Key, address);
         }
         async Task Refresh()
@@ -79,6 +76,9 @@ namespace AnimalTwin
             placements.Clear(); problems.Clear(); revision = 0; savedRevision = 0;
             foreach (var p in state.pets ?? Array.Empty<Placement>()) placements[p.pet_id] = p;
             foreach (var p in placements.Values.ToArray()) await Spawn(p);
+            if ((selected == null || !residents.ContainsKey(selected)) && residents.Count > 0)
+                selected = pets.FirstOrDefault(p => residents.ContainsKey(p.id))?.id ?? residents.Keys.First();
+            if (signedIn) ResetObservationCamera();
             nextSave = Time.realtimeSinceStartup + 15f;
         }
         public async Task ResolveConflict(bool merge)
@@ -155,8 +155,8 @@ namespace AnimalTwin
             if (scene == destination) return;
             scene = destination;
             habitat.Load(scene);
-            FrameViewport();
             foreach (var p in residents.Values) p.Relocate();
+            ResetObservationCamera();
             revision++; await Flush();
         }
         WorldState Capture()
@@ -201,10 +201,10 @@ namespace AnimalTwin
         {
             ClearResidents(); placements.Clear(); problems.Clear(); pets = Array.Empty<PetInfo>();
             selected = null; signedIn = false; api?.Dispose(); api = null;
-            password = ""; tracking = false; revision = savedRevision = 0;
+            password = ""; revision = savedRevision = 0;
             worldConflict = false; baseline = null; discardOnNextClose = false;
-            framedScene = null;
-            if (viewer) { viewer.rect = new Rect(0, 0, 1, 1); viewer.transform.position = Vector3.back * 10; }
+            framing.Reset();
+            if (viewer) { viewer.rect = new Rect(0, 0, 1, 1); viewer.ResetAspect(); viewer.transform.position = Vector3.back * 10; viewer.orthographicSize = 5.7f; }
         }
         void OnDestroy() { Application.wantsToQuit -= BeforeQuit; ClearSession(); }
 
@@ -234,58 +234,15 @@ namespace AnimalTwin
             }
         }
 
-        void FrameViewport()
-        {
-            if (!viewer || habitat.Width == 0) return;
-            viewportWidth = Screen.width; viewportHeight = Screen.height; framedScene = scene;
-            float left = PanelWidth / Mathf.Max(1, viewportWidth);
-            viewer.rect = new Rect(left, 0, 1 - left, 1);
-            float aspect = Mathf.Max(.1f, (viewportWidth - PanelWidth) / Mathf.Max(1, viewportHeight));
-            fitSize = Mathf.Max(habitat.Height * .5f, habitat.Width * .5f / aspect);
-            // Frame the doorway through the litter tray, with the whole house one zoom-out away.
-            viewer.orthographicSize = scene == "home" ? Mathf.Max(5.3f, 9.6f / aspect) : Mathf.Min(fitSize, 5.7f);
-            viewer.backgroundColor = scene == "home" ? new Color(.39f, .34f, .29f) : new Color(.49f, .61f, .43f);
-            viewer.transform.position = new Vector3(scene == "home" ? -.6f : 0, 0, -10);
-        }
         void Update()
         {
             if (!signedIn || busy || worldConflict || quitting) return;
-            if (framedScene != scene || viewportWidth != Screen.width || viewportHeight != Screen.height) FrameViewport();
             if (Time.realtimeSinceStartup > nextSave)
             {
                 nextSave = Time.realtimeSinceStartup + 15;
                 if (saving == null && savedRevision != revision) SaveInBackground();
             }
-            bool hasPet = selected != null && residents.TryGetValue(selected, out _);
-            Vector3 p = viewer.transform.position;
-            if (tracking && hasPet)
-                p = Vector3.Lerp(p, residents[selected].transform.position + Vector3.back * 10, 1 - Mathf.Exp(-4 * Time.deltaTime));
-            float dx = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1 : 0) - (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
-            float dy = (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1 : 0) - (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1 : 0);
-            if (dx != 0 || dy != 0) { tracking = false; p += new Vector3(dx, dy, 0) * (5 * Time.deltaTime); }
-            if (Input.mousePosition.x > PanelWidth)
-            {
-                viewer.orthographicSize = Mathf.Clamp(viewer.orthographicSize - Input.mouseScrollDelta.y * .35f, 2, Mathf.Max(8, fitSize));
-                if (Input.GetMouseButtonDown(1) && hasPet &&
-                    !residents[selected].Go(viewer.ScreenToWorldPoint(Input.mousePosition), false))
-                    status = "宠物无法走到这里。请换一个可到达的位置，或在工作室发布相应朝向的行走动作。";
-                if (Input.GetMouseButtonDown(0))
-                {
-                    Vector2 mouse = viewer.ScreenToWorldPoint(Input.mousePosition);
-                    foreach (var pet in residents.Values)
-                    {
-                        var renderer = pet.GetComponent<SpriteRenderer>();
-                        if (renderer.enabled && renderer.bounds.Contains(new Vector3(mouse.x, mouse.y, 0))) { selected = pet.Id; break; }
-                    }
-                }
-            }
-            float panX = habitat.Width * .5f, panY = habitat.Height * .5f;
-            if (scene == "home")
-            {
-                panX = Mathf.Max(0, panX - viewer.orthographicSize * viewer.aspect);
-                panY = Mathf.Max(0, panY - viewer.orthographicSize);
-            }
-            viewer.transform.position = new Vector3(Mathf.Clamp(p.x, -panX, panX), Mathf.Clamp(p.y, -panY, panY), -10);
+            HandleObservationInput();
         }
         async void SaveInBackground()
         {

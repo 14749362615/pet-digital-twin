@@ -84,6 +84,19 @@ def create(client, auth):
     return pet, upload.json()
 
 
+def test_private_pet_portrait_follows_its_source_photo(client):
+    owner = signup(client)
+    pet, photo = create(client, owner)
+    url = f"/api/pets/{pet}/portrait"
+    assert client.get(url, headers=signup(client, "another@example.test")).status_code == 404
+    response = client.get(url, headers=owner)
+    assert response.headers["content-type"] == "image/jpeg"
+    with Image.open(io.BytesIO(response.content)) as tile:
+        assert tile.size == (192, 192) and not tile.getexif()
+    client.delete(f"/api/pets/{pet}/photos/{photo['id']}", headers=owner).raise_for_status()
+    assert client.get(url, headers=owner).status_code == 404
+
+
 def assessment():
     return {
         "species": "cat",

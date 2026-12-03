@@ -13,13 +13,16 @@ namespace AnimalTwin
         readonly Dictionary<string, int> progress = new Dictionary<string, int>();
         static readonly string[] CatChain = { "eat", "groom", "watch" };
         static readonly string[] DogChain = { "door_wait", "outing", "return_home", "drink", "rest" };
-        string output;
+        string output, followSpecies;
+        bool choseCamera;
         bool sawFaceWash;
         double started, finish;
 
         void Awake()
         {
             output = Environment.GetEnvironmentVariable("TWIN_REVIEW_OUTPUT");
+            followSpecies = Environment.GetEnvironmentVariable("TWIN_REVIEW_FOLLOW");
+            choseCamera = string.IsNullOrEmpty(followSpecies);
             if (string.IsNullOrEmpty(output)) { enabled = false; return; }
             Directory.CreateDirectory(output);
             Application.runInBackground = true;
@@ -35,6 +38,14 @@ namespace AnimalTwin
             if (progress.Count < 2)
                 foreach (var actor in FindObjectsOfType<PetBehaviour>())
                     if (actor.Routine != null && observed.Add(actor)) Observe(actor);
+            if (!choseCamera && progress.Count == 2 && GetComponent<WorldClient>().FramedPetCount > 0)
+                foreach (var actor in observed)
+                    if (actor.Routine.species == followSpecies)
+                    {
+                        GetComponent<WorldClient>().FocusPet(actor.Id);
+                        choseCamera = true;
+                        break;
+                    }
             if (finish > 0 && Time.realtimeSinceStartupAsDouble >= finish)
             {
                 Debug.Log("HOME_NATIVE_CHAINS_OK");
@@ -108,12 +119,17 @@ namespace AnimalTwin
         {
             if (delay > 0) yield return new WaitForSecondsRealtime(delay);
             yield return new WaitForEndOfFrame();
+            SaveScreenshot(Path.Combine(output, name + ".png"));
+        }
+
+        internal static void SaveScreenshot(string path)
+        {
             var image = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
             try
             {
                 image.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
                 image.Apply();
-                File.WriteAllBytes(Path.Combine(output, name + ".png"), image.EncodeToPNG());
+                File.WriteAllBytes(path, image.EncodeToPNG());
             }
             finally { Destroy(image); }
         }

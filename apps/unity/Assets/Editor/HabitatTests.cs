@@ -60,6 +60,7 @@ namespace AnimalTwin.Editor
         {
             HabitatBuild.Prepare();
             HomeSceneTests.Run();
+            HabitatCameraTests.Run();
             CheckChineseLabels();
             CheckChineseErrors();
             var idle = Fixture("idle", "standing", "standing", "loop");

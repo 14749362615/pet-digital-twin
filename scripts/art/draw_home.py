@@ -250,12 +250,12 @@ def window(image, x, y, w, h, night):
         box(d, xx(8), y + h // 2 + 2, 2, 8, GOLD)
 
 
-def painting(d, x, y, w, h, night=False):
+def painting(d, x, y, w, h):
     frame(d, x, y, w, h, 5)
     a, b = x + 5, y + 5
-    box(d, a, b, w - 10, h - 10, "#859e9c" if night else "#d7bd8a")
+    box(d, a, b, w - 10, h - 10, "#d7bd8a")
     oval(d, a + w // 2, b + 3, 7, 7, CREAM)
-    for dx, dy, c in [(0, 0.48, "#8aa188"), (0, 0.66, "#6d8870"), (0, 0.81, PINE)]:
+    for dy, c in [(0.48, "#8aa188"), (0.66, "#6d8870"), (0.81, PINE)]:
         yy = b + int((h - 10) * dy)
         poly(
             d,
@@ -313,41 +313,28 @@ def front_door(d, night):
 
 
 def kitchen(d):
-    # A built-in walnut dresser, embossed panels, brass pulls and glazed earthenware.
+    # Painted cupboards with a warm timber top and a small tea service.
     x, y, w = 455, 175, 180
-    box(d, x + 4, y + 7, w, 72, "#676859")
-    box(d, x, y, w, 68, "#738477", INK, 2)
+    box(d, x + 3, y + 5, w, 67, "#8d8b72")
+    box(d, x, y, w, 68, "#889482", "#6e786b", 2)
     for cx in (x + 5, x + w - 12):
-        box(d, cx, y + 62, 8, 11, WOOD, INK)
-    for col in range(4):
-        cx = x + 5 + col * 43
-        box(d, cx, y + 9, 39, 20, "#8b9884", PINE)
-        box(d, cx + 2, y + 11, 35, 2, "#b4b08c")
-        box(d, cx + 14, y + 16, 11, 4, GOLD, WOOD)
-        box(d, cx, y + 32, 39, 29, "#8b9884", PINE)
-        box(d, cx + 4, y + 36, 31, 20, "#748978", PINE)
-        box(d, cx + 7, y + 39, 25, 2, "#99a58a")
-    shelf(d, x - 4, y, w + 8)
-    shelf(d, 477, 116, 140)
-    for cx, h, wid, c in [
-        (485, 19, 16, "#a9b8a4"),
-        (505, 25, 19, "#c7a173"),
-        (535, 16, 17, "#a3b5aa"),
-        (579, 23, 15, BRICK),
-        (600, 17, 10, "#dfc394"),
-    ]:
-        jar(d, cx, 115, wid, h, c)
-    for cx in (551, 570, 592):
-        line(d, [(cx, 123), (cx, 130)], WOOD, 1)
-        oval(d, cx + 6, 134, 7, 7, None, WOOD)
-        box(d, cx - 3, 130, 12, 13, [CREAM, "#afb6a1", GOLD][(cx % 5) % 3], WOOD)
-    # Bread board, folded towels, and a ceramic teapot.
-    for cx, top, ww in [(473, 141, 18), (483, 149, 19)]:
-        box(d, cx + ww // 2 - 2, top - 6, 5, 9, OAK, WOOD)
-        box(d, cx, top, ww, 172 - top, OAK, WOOD, 2)
-        line(d, [(cx + 4, top + 5), (cx + 4, 168)], TEAK)
-    for j in range(3):
-        box(d, 509, 169 - j * 3, 27, 3, ["#b2b8a4", CREAM, NAVY][j])
+        box(d, cx, y + 62, 8, 11, "#998366", "#746d5e")
+    for col in range(3):
+        cx = x + 6 + col * 57
+        box(d, cx, y + 10, 55, 50, "#92a08b", "#788575")
+        box(d, cx + 6, y + 18, 43, 34, "#8e9b88", "#879482")
+        box(d, cx + 7, y + 19, 41, 1, "#a4ae95")
+        oval(d, cx + 44, y + 16, 5, 4, "#c8ad78", "#89816a")
+    box(d, x - 3, y, w + 6, 7, "#a78460", "#7f725b")
+    box(d, x - 2, y + 1, w + 4, 2, "#d1ad7c")
+    shelf(d, 481, 116, 85)
+    jar(d, 492, 115, 15, 18, "#a8b4a2")
+    jar(d, 511, 115, 19, 25, "#c4a477")
+    oval(d, 544, 108, 15, 6, "#c9b897", "#95876e")
+    box(d, 547, 113, 8, 2, "#b3a58b")
+    # The teapot, trailing plant and folded towel form one domestic vignette.
+    for j, color in enumerate(["#969f8c", "#c7c5a8"]):
+        box(d, 485 + j, 170 - j * 3, 25 - j * 2, 3, color, "#969781")
     oval(d, 557, 148, 26, 22, "#b3b69a", WOOD, 2)
     oval(d, 576, 149, 14, 15, None, WOOD, 3)
     poly(d, [(557, 157), (548, 151), (547, 148), (553, 149), (562, 155)], "#b3b69a", WOOD)
@@ -356,56 +343,36 @@ def kitchen(d):
     plant(d, 618, 174, 1, 3)
 
 
-def rug(d, x, y, w, h, large=False):
-    # Hand-knotted stepped medallions, border leaves and exposed warp.
-    for xx in range(x + 3, x + w - 3, 4):
-        line(d, [(xx, y - 3), (xx - 1, y + 2)], "#ddc393")
-        line(d, [(xx, y + h - 2), (xx - 1, y + h + 2)], "#dfc797")
-    box(d, x, y, w, h, WOOD)
-    box(d, x + 2, y + 2, w - 4, h - 4, CREAM)
-    box(d, x + 4, y + 4, w - 8, h - 8, BRICK)
-    if not large:
-        box(d, x + 7, y + 6, w - 14, h - 12, NAVY)
-        for xx in range(x + 13, x + w - 8, 12):
-            diamond(d, xx, y + h // 2, 4, 3, GOLD)
-        return
-    box(d, x + 8, y + 7, w - 16, h - 14, "#526b68")
-    box(d, x + 21, y + 17, w - 42, h - 34, "#c69875")
-    box(d, x + 24, y + 20, w - 48, h - 40, "#9d6757")
-    for xx in range(x + 16, x + w - 11, 12):
-        for yy in (y + 11, y + h - 11):
-            diamond(d, xx, yy, 4, 2, "#c9b28c")
-            box(d, xx + 5, yy, 2, 2, RUST)
-    for yy in range(y + 18, y + h - 14, 11):
-        for xx in (x + 13, x + w - 13):
-            diamond(d, xx, yy, 3, 3, GOLD)
-    for rx in range(x + 39, x + w - 27, 21):
-        for ry in range(y + 29, y + h - 22, 16):
-            diamond(d, rx, ry, 2, 1, "#c08468")
-    for cx in (x + w // 4, x + w // 2, x + 3 * w // 4):
-        cy = y + h // 2
-        for a, b, col in [
-            (49, 36, "#d2b389"),
-            (45, 33, NAVY),
-            (34, 25, "#9ba188"),
-            (30, 22, "#d9bd91"),
-            (21, 16, RUST),
-            (12, 9, "#586e66"),
-            (5, 4, CREAM),
-        ]:
-            diamond(d, cx, cy, a, b, col)
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                for n in range(4):
-                    xx, yy = cx + sx * (22 - n * 5), cy + sy * (7 + n * 4)
-                    box(d, xx, yy, 4, 2, GOLD)
-        for sx in (-1, 1):
-            diamond(d, cx + sx * 52, cy, 6, 4, "#c9ae82")
-    for dx in (-1, 1):
-        for dy in (-1, 1):
-            cx = x + w // 2 + dx * (w // 2 - 29)
-            cy = y + h // 2 + dy * (h // 2 - 24)
-            poly(d, [(cx, cy), (cx - dx * 36, cy), (cx, cy - dy * 21)], NAVY)
+def woven_rug(d, x, y, w, h, field, binding, weft):
+    # Slim hem, bundled warp at the short ends and a few irregular lengths of thread.
+    def hem(inset):
+        return [
+            (x + inset + 4, y + inset),
+            (x + w - inset - 5, y + inset),
+            (x + w - inset, y + inset + 3),
+            (x + w - inset, y + h - inset - 3),
+            (x + w - inset - 4, y + h - inset),
+            (x + inset + 4, y + h - inset),
+            (x + inset, y + h - inset - 3),
+            (x + inset, y + inset + 3),
+        ]
+
+    edge = hem(0)
+    poly(d, [(xx + 1, yy + 2) for xx, yy in edge], "#b39673")
+    for yy in range(y + 5, y + h - 3, 5):
+        box(d, x - 3, yy, 5, 1, weft)
+        box(d, x + w - 2, yy, 5, 1, weft)
+    poly(d, edge, binding)
+    poly(d, hem(2), field)
+    for xx in (x + 8, x + w - 11):
+        box(d, xx, y + 2, 2, h - 3, weft)
+        box(d, xx + 3, y + 2, 1, h - 3, weft)
+    # Each mark is local; an irregular weave stays quiet when the camera zooms in.
+    rnd = random.Random(x)
+    for _ in range(w * h // 220):
+        xx = rnd.randrange(x + 14, x + w - 20)
+        yy = rnd.randrange(y + 4, y + h - 3)
+        box(d, xx, yy, rnd.randrange(3, 8), 1, weft)
 
 
 def resting_textiles(d):
@@ -479,13 +446,12 @@ def feeding_mat(d):
 def room(night=False):
     im, d = canvas(960, 560)
     box(d, 0, 0, 960, 245, "#d3bd95")
-    # A woven wallpaper with tiny climbing leaves.
-    for x in range(0, 960, 16):
-        line(d, [(x, 49), (x, 206)], "#ceba92")
-        for y in range(64 + (x % 32) // 2, 202, 31):
-            line(d, [(x + 5, y + 6), (x + 9, y)], "#bdaf88")
-            box(d, x + 3, y + 1, 4, 2, "#c3ad86")
-            box(d, x + 8, y + 1, 3, 2, "#c3ad86")
+    # Spaced sprigs on warm paper; most of the plaster remains visually quiet.
+    for column, x in enumerate(range(12, 960, 40)):
+        for y in range(78 + (column % 2) * 20, 195, 47):
+            line(d, [(x, y + 4), (x + 5, y)], "#c9b78f")
+            box(d, x, y, 3, 2, "#cdb992")
+            box(d, x + 5, y - 2, 3, 2, "#cdb992")
     for yy, hh, c in [
         (0, 39, "#564d43"),
         (39, 9, WOOD),
@@ -496,48 +462,42 @@ def room(night=False):
         (66, 3, "#c3a87f"),
     ]:
         box(d, 0, yy, 960, hh, c)
-    for x in range(7, 960, 15):
-        box(d, x, 51, 3, 4, "#a17c53")
     for x in range(-7, 960, 43):
         poly(d, [(x, 0), (x + 37, 0), (x + 57, 37), (x + 19, 37)], "#5f5246")
         line(d, [(x + 37, 0), (x + 57, 37)], "#725c48", 2)
         box(d, x + 21, 29, 9, 1, "#695745")
-    box(d, 0, 196, 960, 52, "#869081")
-    for x in range(0, 960, 38):
-        box(d, x + 2, 202, 31, 41, "#758575", PINE)
-        box(d, x + 4, 204, 27, 36, "#8c9984")
-        box(d, x + 6, 206, 23, 31, "#82927e")
+    box(d, 0, 196, 960, 52, "#98a18b")
+    for x in range(0, 960, 61):
+        box(d, x + 1, 201, 1, 40, "#849280")
+        box(d, x + 2, 201, 1, 40, "#a5ad97")
     for yy, hh, c in [
-        (194, 3, WOOD),
-        (197, 4, "#a7a58c"),
-        (201, 2, PINE),
-        (240, 3, "#596b5c"),
-        (243, 7, TEAK),
-        (250, 2, WOOD),
+        (194, 2, "#99937a"),
+        (196, 4, "#b3b29b"),
+        (200, 1, "#8c9883"),
+        (240, 2, "#85927f"),
+        (242, 8, "#b29473"),
+        (250, 2, "#978066"),
     ]:
         box(d, 0, yy, 960, hh, c)
     # Vary each board as one piece, preserving joints, knots and reflected grain.
     rng = random.Random(859)
-    box(d, 0, 252, 960, 308, "#a17b58")
-    for row, y in enumerate(range(252, 560, 19)):
+    box(d, 0, 252, 960, 308, "#c7ad90")
+    for row, y in enumerate(range(252, 560, 25)):
         x = -rng.randint(0, 135)
         while x < 960:
-            w = rng.randrange(100, 190)
-            col = rng.choice(["#caa378", "#c9a077", "#d0a77b", "#c59a70", "#cda479", "#d1aa7f"])
-            box(d, x, y, w - 1, 18, col)
-            box(d, x + 1, y + 1, w - 3, 1, "#dfb88b")
-            for _ in range(w // 15):
+            w = rng.randrange(150, 245)
+            col = rng.choice(["#d5b694", "#d7b997", "#d9bb99", "#d3b492", "#d8ba98"])
+            box(d, x, y, w - 1, 24, col)
+            box(d, x + 1, y + 1, w - 3, 1, "#dfc3a1")
+            for _ in range(w // 65):
                 gx = x + rng.randrange(3, w - 10)
-                gy = y + rng.randrange(4, 17)
+                gy = y + rng.randrange(5, 22)
                 ln = rng.randrange(4, 25)
-                line(
-                    d, [(gx, gy), (min(gx + ln, x + w - 2), gy)], rng.choice(["#b68f69", "#d6af83", "#d9b388"])
-                )
-            if (row + x) % 4 == 0:
+                line(d, [(gx, gy), (min(gx + ln, x + w - 2), gy)], rng.choice(["#cbad8e", "#dfc29f"]))
+            if (row + x) % 7 == 0:
                 k = x + w // 2
                 ky = y + 10
-                line(d, [(k - 12, ky), (k - 5, ky), (k - 2, ky - 2), (k + 5, ky - 2), (k + 8, ky)], "#ad8662")
-                box(d, k, ky, 4, 1, "#ae8662")
+                line(d, [(k - 12, ky), (k - 5, ky), (k - 2, ky - 2), (k + 5, ky - 2), (k + 8, ky)], "#c9aa8c")
             x += w
     # The back wall casts a shallow ambient shadow across the floorboards.
     shade = Image.new("RGBA", im.size)
@@ -548,12 +508,10 @@ def room(night=False):
     d = ImageDraw.Draw(im)
     front_door(d, night)
     painting(d, 193, 112, 44, 50)
-    painting(d, 205, 171, 28, 24, True)
     window(im, 261, 85, 147, 102, night)
     plant(d, 385, 186, 1, 13, True)
     kitchen(d)
-    # A little print above the feeding station and a scallop-shade wall lamp.
-    painting(d, 650, 103, 46, 56, True)
+    # A scalloped wall lamp pools light beside the curtained window.
     line(d, [(437, 134), (437, 120), (431, 113)], WOOD, 3)
     oval(d, 432, 130, 11, 10, TEAK, WOOD)
     poly(
@@ -573,22 +531,15 @@ def room(night=False):
         WOOD,
     )
     box(d, 420, 113, 18, 2, CREAM)
-    # Open cubbies and a box of folded linens above the secluded litter corner.
-    shelf(d, 706, 149, 113)
-    books(d, 714, 148, [18, 25, 22, 15, 21])
-    jar(d, 758, 148, 15, 23, "#97aca0")
-    plant(d, 799, 148, 1, 33)
-    shelf(d, 731, 205, 109)
-    for i in range(3):
-        box(d, 739 + i, 199 - 4 * i, 32 - i * 2, 4, ["#bb9b7d", "#8e9f90", CREAM][i], WOOD)
-    box(d, 783, 184, 43, 20, "#b58e66", WOOD, 2)
-    for xx in range(786, 823, 5):
-        line(d, [(xx, 187), (xx + 2, 200)], GOLD, 1)
+    # A single shelf above the secluded litter corner.
+    shelf(d, 720, 149, 89)
+    books(d, 730, 148, [18, 25, 22])
+    plant(d, 791, 148, 1, 33)
     # Return wall at far right, with one smaller garden window.
     window(im, 854, 96, 88, 86, night)
-    rug(d, 80, 283, 104, 34)
-    rug(d, 618, 284, 87, 32)
-    rug(d, 272, 364, 410, 117, True)
+    woven_rug(d, 80, 283, 104, 34, "#b39470", "#9d856a", "#c3a581")
+    woven_rug(d, 618, 284, 87, 32, "#c6af91", "#b19a7d", "#d2bc9d")
+    woven_rug(d, 272, 364, 410, 117, "#b2ac93", "#999681", "#beb8a0")
     resting_textiles(d)
     feeding_mat(d)
     # Frayed teal mouse toy with a tail, beside the carpet.

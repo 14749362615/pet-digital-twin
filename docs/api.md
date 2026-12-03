@@ -10,6 +10,7 @@
 | 读写账户，修改密码 | GET/PATCH `/me`，POST `/me/password` |
 | 新建、列表、编辑与清理宠物 | POST/GET `/pets`，GET/PATCH/DELETE `/pets/{id}` |
 | 上传真实照片，查看检查结果 | multipart POST 或 GET `/pets/{id}/photos` |
+| 客户端宠物头像 | GET `/pets/{id}/portrait`。返回该宠物第一张照片的 192×192 JPEG，按照片方向裁切，仅所属账户可读。暂无照片时返回 404。 |
 | 读取或纠正身份档案 | GET/PATCH `/pets/{id}/profile` |
 | 动作目录 | GET `/catalog?species=dog` |
 | 创建生成任务 | POST `/jobs`，JSON 含 pet_id、kind、可选 action、direction、priority 和 idempotency_key |
