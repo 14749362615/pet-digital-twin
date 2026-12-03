@@ -1,0 +1,20 @@
+Noto Sans CJK SC Regular, version 2.004
+© 2014-2021 Adobe (http://www.adobe.com/).
+
+This distribution includes the original static OpenType font from the Noto CJK project.
+The accompanying OFL.txt is the SIL Open Font License, version 1.1.
+
+Upstream repository
+https://github.com/notofonts/noto-cjk
+
+Upstream revision
+f8d157532fbfaeda587e826d4cd5b21a49186f7c
+
+Font source
+https://github.com/notofonts/noto-cjk/blob/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+
+License source
+https://github.com/notofonts/noto-cjk/blob/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/LICENSE
+
+SHA-256
+2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b

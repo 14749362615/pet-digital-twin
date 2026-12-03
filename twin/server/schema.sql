@@ -1,0 +1,72 @@
+CREATE TABLE IF NOT EXISTS users (
+ id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL,
+ password TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+ expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS worlds (
+ user_id TEXT PRIMARY KEY REFERENCES users ON DELETE CASCADE, id TEXT UNIQUE NOT NULL,
+ scene TEXT NOT NULL DEFAULT 'meadow'
+);
+CREATE TABLE IF NOT EXISTS pets (
+ id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+ name TEXT NOT NULL, species TEXT NOT NULL CHECK(species IN ('cat','dog')),
+ created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pets_owner ON pets(user_id);
+CREATE TABLE IF NOT EXISTS world_pets (
+ pet_id TEXT PRIMARY KEY REFERENCES pets ON DELETE CASCADE,
+ x REAL NOT NULL, y REAL NOT NULL, direction TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS photos (
+ id TEXT PRIMARY KEY, pet_id TEXT NOT NULL REFERENCES pets ON DELETE CASCADE,
+ mime TEXT NOT NULL, sha256 TEXT NOT NULL, size INTEGER NOT NULL, quality TEXT NOT NULL,
+ created_at INTEGER NOT NULL, UNIQUE(pet_id,sha256)
+);
+CREATE TABLE IF NOT EXISTS profiles (
+ pet_id TEXT PRIMARY KEY REFERENCES pets ON DELETE CASCADE, features TEXT NOT NULL DEFAULT '{}',
+ version INTEGER NOT NULL DEFAULT 0, photo_signature TEXT NOT NULL DEFAULT '',
+ updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS profile_versions (
+ pet_id TEXT NOT NULL REFERENCES pets ON DELETE CASCADE, version INTEGER NOT NULL,
+ features TEXT NOT NULL, source TEXT NOT NULL, created_at INTEGER NOT NULL,
+ PRIMARY KEY(pet_id,version)
+);
+CREATE TABLE IF NOT EXISTS jobs (
+ id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+ pet_id TEXT NOT NULL REFERENCES pets ON DELETE CASCADE, kind TEXT NOT NULL,
+ action TEXT NOT NULL, direction TEXT NOT NULL, status TEXT NOT NULL,
+ fingerprint TEXT NOT NULL, snapshot TEXT NOT NULL, priority INTEGER NOT NULL,
+ key TEXT, error TEXT, source TEXT NOT NULL, result TEXT,
+ attempt INTEGER NOT NULL DEFAULT 0, lease TEXT, expires INTEGER, available INTEGER NOT NULL,
+ created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, UNIQUE(user_id,key)
+);
+CREATE INDEX IF NOT EXISTS jobs_queue ON jobs(status,available,priority);
+CREATE INDEX IF NOT EXISTS jobs_pet ON jobs(pet_id,fingerprint);
+CREATE INDEX IF NOT EXISTS jobs_owner ON jobs(user_id,created_at);
+CREATE TABLE IF NOT EXISTS attempts (
+ job_id TEXT NOT NULL REFERENCES jobs ON DELETE CASCADE, ordinal INTEGER NOT NULL,
+ started_at INTEGER NOT NULL, ended_at INTEGER, outcome TEXT, details TEXT,
+ PRIMARY KEY(job_id,ordinal)
+);
+CREATE TABLE IF NOT EXISTS assets (
+ id TEXT PRIMARY KEY, pet_id TEXT NOT NULL REFERENCES pets ON DELETE CASCADE,
+ job_id TEXT UNIQUE NOT NULL REFERENCES jobs ON DELETE CASCADE, kind TEXT NOT NULL,
+ action TEXT NOT NULL, direction TEXT NOT NULL, version INTEGER NOT NULL,
+ status TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 0, files TEXT NOT NULL,
+ quality TEXT NOT NULL, provenance TEXT NOT NULL, created_at INTEGER NOT NULL,
+ UNIQUE(pet_id,kind,action,direction,version)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_active ON assets(pet_id,kind,action,direction) WHERE active=1;
+CREATE TABLE IF NOT EXISTS audit_logs (
+ id INTEGER PRIMARY KEY, user_id TEXT REFERENCES users ON DELETE CASCADE,
+ event TEXT NOT NULL, target TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS limits (
+ scope TEXT NOT NULL, bucket INTEGER NOT NULL, count INTEGER NOT NULL,
+ PRIMARY KEY(scope,bucket)
+);

@@ -1,0 +1,36 @@
+{
+  "width": 24,
+  "height": 14,
+  "pixelsPerUnit": 40,
+  "artDirectory": "HomeArt",
+  "nightArtwork": "evening",
+  "blocked": [
+    { "x": -12, "y": 0.9, "width": 24, "height": 6.1 },
+    { "x": -12, "y": -7, "width": 0.7, "height": 14 },
+    { "x": 11.3, "y": -7, "width": 0.7, "height": 14 },
+    { "x": -12, "y": -7, "width": 24, "height": 0.45 }
+  ],
+  "objects": [
+    { "kind": "basket_bed", "x": -6.75, "y": -0.48, "solidWidth": 2.05, "solidDepth": 0.51 },
+    { "kind": "window_seat", "x": -4.15, "y": 0.03, "solidWidth": 1.8, "solidDepth": 0.7 },
+    { "kind": "sisal_post", "x": -1.85, "y": -0.55, "solidWidth": 0.8, "solidDepth": 0.7 },
+    { "kind": "food_dish", "x": 0.73, "y": -0.91, "solidWidth": 0.4, "solidDepth": 0.34, "solidOffsetY": 0.34 },
+    { "kind": "water_dish", "x": 2.73, "y": -0.91, "solidWidth": 0.4, "solidDepth": 0.34, "solidOffsetY": 0.34 },
+    { "kind": "sand_tray", "x": 7.36, "y": -0.51, "solidWidth": 1.75, "solidDepth": 0.65 },
+    { "kind": "daybed", "x": -8.15, "y": -5.60, "solidWidth": 3.3, "solidDepth": 1.45 },
+    { "kind": "fern_stand", "x": 8.75, "y": -4.95, "solidWidth": 1.05, "solidDepth": 0.7 },
+    { "kind": "book_table", "x": -5.85, "y": -5.17, "solidWidth": 0.96, "solidDepth": 0.63 }
+  ],
+  "points": [
+    { "id": "home.entry.mat", "kind": "entry", "label": "玄关门垫", "x": -8.75, "y": -0.75 },
+    { "id": "home.bed.quilt", "kind": "bed", "label": "拼布睡窝", "x": -6.75, "y": -0.75 },
+    { "id": "home.window.sill", "kind": "window", "label": "窗边矮凳", "x": -4.25, "y": -0.75 },
+    { "id": "home.scratch.sisal", "kind": "scratch", "label": "剑麻抓柱", "facing": "right", "x": -2.25, "y": -0.75 },
+    { "id": "home.food.ceramic", "kind": "food", "label": "陶瓷食碗", "facing": "right", "x": 0.25, "y": -0.75 },
+    { "id": "home.water.blue", "kind": "water", "label": "蓝釉水碗", "facing": "right", "x": 2.25, "y": -0.75 },
+    { "id": "home.rug.sun", "kind": "rug", "label": "日光地毯", "x": 4.25, "y": -0.75 },
+    { "id": "home.litter.tray", "kind": "litter", "label": "猫砂盆", "x": 6.75, "y": -0.75 },
+    { "id": "home.rug.medallion", "kind": "rug", "label": "客厅织毯", "x": 0.25, "y": -3.75 },
+    { "id": "home.bed.daybed", "kind": "bed", "label": "起居角软垫", "x": -5.75, "y": -2.75 }
+  ]
+}

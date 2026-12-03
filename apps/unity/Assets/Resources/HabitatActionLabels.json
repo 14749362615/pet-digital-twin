@@ -1,0 +1,152 @@
+{
+    "actions": [
+        {
+            "id": "alert",
+            "label": "警觉"
+        },
+        {
+            "id": "arch_back",
+            "label": "弓背"
+        },
+        {
+            "id": "curl_up",
+            "label": "蜷缩"
+        },
+        {
+            "id": "drink",
+            "label": "低头喝水"
+        },
+        {
+            "id": "ear_flick",
+            "label": "抖耳"
+        },
+        {
+            "id": "eat",
+            "label": "低头进食"
+        },
+        {
+            "id": "groom",
+            "label": "舔毛"
+        },
+        {
+            "id": "head_tilt",
+            "label": "歪头"
+        },
+        {
+            "id": "idle",
+            "label": "自然呼吸"
+        },
+        {
+            "id": "jump",
+            "label": "跳跃"
+        },
+        {
+            "id": "knead",
+            "label": "踩奶"
+        },
+        {
+            "id": "lick_paw",
+            "label": "舔爪"
+        },
+        {
+            "id": "lie_down",
+            "label": "趴下"
+        },
+        {
+            "id": "look_around",
+            "label": "环顾"
+        },
+        {
+            "id": "lying",
+            "label": "趴姿休息"
+        },
+        {
+            "id": "pant",
+            "label": "喘气"
+        },
+        {
+            "id": "play_bow",
+            "label": "前腿伸展"
+        },
+        {
+            "id": "rise",
+            "label": "趴姿起坐"
+        },
+        {
+            "id": "run",
+            "label": "奔跑"
+        },
+        {
+            "id": "scratch",
+            "label": "挠痒"
+        },
+        {
+            "id": "shake",
+            "label": "抖身"
+        },
+        {
+            "id": "side_lie",
+            "label": "侧躺休息"
+        },
+        {
+            "id": "side_rest",
+            "label": "侧躺"
+        },
+        {
+            "id": "sit_down",
+            "label": "坐下"
+        },
+        {
+            "id": "sitting",
+            "label": "坐姿待机"
+        },
+        {
+            "id": "sleep",
+            "label": "睡觉"
+        },
+        {
+            "id": "sniff",
+            "label": "嗅闻"
+        },
+        {
+            "id": "stand_up",
+            "label": "坐姿起身"
+        },
+        {
+            "id": "stretch",
+            "label": "伸懒腰"
+        },
+        {
+            "id": "tail_sway",
+            "label": "摆尾"
+        },
+        {
+            "id": "tail_up",
+            "label": "竖尾"
+        },
+        {
+            "id": "turn",
+            "label": "转身"
+        },
+        {
+            "id": "wag_tail",
+            "label": "摇尾巴"
+        },
+        {
+            "id": "wake_up",
+            "label": "睡醒"
+        },
+        {
+            "id": "walk",
+            "label": "行走"
+        },
+        {
+            "id": "wash_face",
+            "label": "洗脸"
+        },
+        {
+            "id": "yawn",
+            "label": "打哈欠"
+        }
+    ]
+}

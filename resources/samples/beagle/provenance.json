@@ -1,0 +1,278 @@
+{
+  "photo": {
+    "source": "https://commons.wikimedia.org/wiki/File:Beagle-dog.jpg",
+    "creator": "Karen Arnold",
+    "license": "CC0-1.0"
+  },
+  "analysis": {
+    "source": "Developer visual analysis of the public real photograph in the Codex session",
+    "references": [
+      "photo.jpg"
+    ]
+  },
+  "master": {
+    "source": "Codex built-in GPT Image",
+    "modelVersion": "Not exposed by the built-in tool",
+    "parameters": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: identity-preserve. Make a single standard full-body pet portrait sprite from the reference photograph of the tricolor beagle, black saddle, white-tipped erect tail, white legs, russet floppy ears, dark collar. Match specific coat pattern and build. The photograph is the sole identity reference. Original cozy countryside 2D pixel art. Three-quarter profile facing right, all four paws standing on same level, 2 to 2.5 heads tall, clean continuous dark warm single-pixel outline, few flat shaded color clusters, small block pixels, upper-left daylight. Render at apparent 72px pet resolution, integer nearest neighbor magnification, square transparent background with ample margin. One animal centered, no ground shadows, gradient, scenery, typography or graphic embellishments.",
+    "references": [
+      "photo.jpg"
+    ]
+  },
+  "views": {
+    "source": "Codex built-in GPT Image",
+    "modelVersion": "Not exposed by the built-in tool",
+    "parameters": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: identity-preserve. For a developer sample of a real pet, make one perfectly regular 2 columns by 2 rows orthographic turnaround sprite sheet with transparent background, each quarter square holds exactly ONE full animal, roughly 65% of cell width, generous margins. Top left full front, top right full rear, bottom left left-facing side, bottom right right-facing side. Stance on all fours, proportions, colors, markings and pixel style fixed to reference 1, the curated master, and reference 2, the source photo. Independently draw both sides, do not flip markings. Simple clean warm dark outlines, upper-left lighting, same ground line within each cell, block pixel rendering. No labels, borders, shadows, decorations, duplicated tails, clipping, or text.",
+    "references": [
+      "master.png",
+      "photo.jpg"
+    ]
+  },
+  "motions": {
+    "idle-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 2 equally spaced columns by 2 equally spaced rows, 4 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: idle. Inhale gently; raise the chest a pixel, blink, then exhale. Starting pose standing, ending standing. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "walk-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 4 equally spaced columns by 2 equally spaced rows, 8 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: walk. Show contact, loading, passing and lift for alternating legs; keep a four-beat gait. Starting pose standing, ending standing. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "walk-left": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 4 equally spaced columns by 2 equally spaced rows, 8 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces left, one animal per equal cell in chronological reading order. Clip: walk. Show contact, loading, passing and lift for alternating legs; keep a four-beat gait. Starting pose standing, ending standing. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "run-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 4 equally spaced columns by 2 equally spaced rows, 8 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: run. Gather the limbs, push off the hindquarters, suspend, reach with forepaws, land and gather. Starting pose standing, ending standing. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "jump-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 4 equally spaced columns by 2 equally spaced rows, 8 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: jump. Crouch, drive through hind paws, lift above the fixed ground, reach apex, descend, land, settle. Starting pose standing, ending standing. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "sit_down-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 3 equally spaced columns by 2 equally spaced rows, 6 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: sit_down. Plant forepaws, fold rear legs, lower hips, straighten the spine to a seated rest. Starting pose standing, ending sitting. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "lie_down-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 3 equally spaced columns by 2 equally spaced rows, 6 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: lie_down. Slide forepaws ahead, bend elbows, lower breastbone, settle hind legs. Starting pose sitting, ending lying. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "curl_up-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 3 equally spaced columns by 2 equally spaced rows, 6 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: curl_up. Tuck forepaws, turn head toward ribs, curve spine, wrap tail around paws as its real length permits. Starting pose lying, ending curled. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "sleep-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity preserving sprite sheet of the real beagle. Reference 1 master, 2 turnaround, 3 photo, 4 approved ending curled pose. Make a transparent regular grid 2 columns x 2 rows, 4 chronological full-body frames facing right, one in each cell. Exact source identity, consistent pixel art. Reference 4 is the exact compact round curled-up pose required throughout. Copy the pose, nose nestled at belly, limbs tucked, tail wrapped. Only breathe slightly through four frames. All four silhouettes round and compact. Do not elongate the body or extend either forepaw. Fixed spatial scale, healthy anatomy and fully transparent margins. No props, floor, drawn ground line, shadows, text or decoration.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg",
+        "motions/curl_up-right/frames/005.png"
+      ]
+    },
+    "wake_up-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity preserving sprite sheet of the real beagle. Reference 1 master, 2 turnaround, 3 photo, 4 approved ending curled pose. Make a transparent regular grid 4 columns x 2 rows, 8 chronological full-body frames facing right, one in each cell. Exact source identity, consistent pixel art. First frame exactly matches reference 4, a tightly tucked ROUND BALL seen with the head on the right nestled in the belly. Then unfurl tail, lift head, untuck forepaws, prop up chest, extend hind legs, end fully standing on all fours facing right. Fixed spatial scale, healthy anatomy and fully transparent margins. No props, floor, drawn ground line, shadows, text or decoration.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg",
+        "motions/curl_up-right/frames/005.png"
+      ]
+    },
+    "stretch-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity preserving sprite sheet of the real beagle. Reference 1 master, 2 turnaround, 3 photo. Make a transparent regular grid 4 columns x 2 rows, 8 chronological full-body frames facing right, one in each cell. Exact source identity, consistent pixel art. Start standing in profile. Keep the hind paws firmly planted in exactly the same position through ALL eight frames. Lower forequarters with rump high: 1 upright, 2 front knees bend, 3 both front paws extend far forward TOGETHER, 4 chest very close to floor, 5 deeper bow with back strongly sloped, 6 slow rise, 7 retract both paws, 8 upright. The low middle poses MUST visibly look different from walking. No strides or alternating legs. Fixed spatial scale, healthy anatomy and fully transparent margins. No props, floor, drawn ground line, shadows, text or decoration.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "wag_tail-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity preserving sprite sheet of the real beagle. Reference 1 master, 2 turnaround, 3 photo. Make a transparent regular grid 3 columns x 2 rows, 6 chronological full-body frames facing right, one in each cell. Exact source identity, consistent pixel art. Stand still on all four feet facing right with body anchored. Wag lifted white-tip tail laterally in a smooth wide gentle arc through the entire cycle, tail must visibly change angle independently of fixed torso and paws. Fixed spatial scale, healthy anatomy and fully transparent margins. No props, floor, drawn ground line, shadows, text or decoration.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.jpg"
+      ]
+    },
+    "stand_up-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserving pixelart animation sprite asset for the specific collared tricolor floppy-eared beagle in the reference turnaround. Return a transparent sprite sheet ONLY, every pose in identical RIGHT-facing side profile in every frame. Exactly 6 full-body sprites, 3 columns x 2 rows of equal cells, reading order left to right then down. Action stand_up: starts seated on haunches, shifts forward then lifts hindquarters standing upright on four paws at end. Natural anatomical continuous transitions, real consecutive frames with meaningful visibly different key poses while preserving the identity, markings and scale. One pet centered in each equal cell with generous uniform padding. Ground line fixed per row; no shadows, text, labels, borders, objects or other animals. Same charming, crisp subtle pixelated art as reference.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "18eaafec4aa7162a2999329d0f0e5bdfc2b46ac9b761f98f439949e5b74a8024",
+      "original": {
+        "path": "sources/generated/stand_up-right.png",
+        "sha256": "baf731d9a73e2d4fa93f54699b05dbd6353b74cf7fa60b04b1e81f72b468ba5e"
+      },
+      "cleanup": {
+        "method": "Per-cell alpha cleanup of horizontal guide at paw baseline. Preserve two band rows under body contact mask from start row minus two. Clear alpha below the preserved rows.",
+        "bandStartRows": [
+          430,
+          430,
+          430,
+          416,
+          416,
+          416
+        ],
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    "walk-front": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific tricolor collared beagle, white-tipped tail and legs, dark saddle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly EIGHT frames in 4 evenly spaced columns × 2 rows. All 8 directly toward viewer; face, nose and chest visible at all times, performing consecutive distinct footfalls of a natural dog walk cycle: alternate near/far and left/right paws, every frame different. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "e4d43ddf1ae67bfceee1cb547911077803c4effac0d9f5148783d54f6fba6426"
+    },
+    "walk-back": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific tricolor collared beagle, white-tipped tail and legs, dark saddle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly EIGHT frames in 4 evenly spaced columns × 2 rows. All 8 straight away from viewer, rear and back of head visible in all eight frames; no muzzle visible, performing consecutive distinct footfalls of a natural dog walk cycle: alternate near/far and left/right paws, every frame different. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "53be100c3467b125bb855e49dfd690266f54e310e6941cb9b31e8fa1144baef7"
+    },
+    "drink-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific tricolor collared beagle, white-tipped tail and legs, dark saddle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly FOUR frames in 2 evenly spaced columns × 2 rows. All 4 right-facing profile, animal standing with head lowered to floor in all frames and lapping with pink tongue advancing and retracting, muzzle low. Draw only the pet, do not draw any bowl, food, water or props. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "c81fef9c891a71b618b6cd3355b467c088a81b8edfe2e5d6d0bcf4d2075c9edb"
+    },
+    "eat-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific tricolor collared beagle, white-tipped tail and legs, dark saddle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly FOUR frames in 2 evenly spaced columns × 2 rows. All 4 right-facing profile, animal standing with head lowered to floor in all frames and nibbling food with lowered muzzle and visibly chewing, slight head rise and return. Draw only the pet, do not draw any bowl, food, water or props. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "3ec9fc2ecfb34bcd1e10cf90e605c64ad9b190ba3e7430c6fd5387ff2a177029"
+    }
+  }
+}

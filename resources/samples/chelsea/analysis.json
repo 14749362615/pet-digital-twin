@@ -1,0 +1,45 @@
+{
+  "species": "cat",
+  "usable": true,
+  "samePet": "unknown",
+  "features": {
+    "primaryCoat": "暖沙棕色",
+    "secondaryCoat": "深棕条纹和浅奶油色口鼻部",
+    "markingShape": "额头有 M 形虎斑，双颊有细长条纹",
+    "face": "浅色胡须垫，长白胡须",
+    "eyeColor": "黄绿色",
+    "noseColor": "砖红色",
+    "earShape": "直立三角形，可见耳部上缘不全",
+    "hairLength": "短毛",
+    "hairTexture": "细密",
+    "identifyingMarks": "额纹、颊纹与浅色眼周组合"
+  },
+  "unknown": [
+    "全身体型",
+    "尾巴及四肢",
+    "背面花纹",
+    "两侧花纹的不对称性",
+    "可能品种",
+    "饰品"
+  ],
+  "warnings": [
+    "清晰的面部近照。身体、尾部和部分耳部在视野以外。"
+  ],
+  "photos": [
+    {
+      "photoIndex": 0,
+      "quality": "可用",
+      "lighting": "自然光",
+      "focus": "主体清晰",
+      "occlusion": "未见前景遮挡",
+      "completeness": "清晰的面部近照。身体、尾部和部分耳部在视野以外。",
+      "isPhotograph": true,
+      "animalCount": 1
+    }
+  ],
+  "provenance": {
+    "source": "Codex developer visual inspection of CC0 photograph",
+    "model": "model identifier unavailable",
+    "scope": "public development sample"
+  }
+}

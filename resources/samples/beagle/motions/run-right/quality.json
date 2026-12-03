@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "errors": [],
+  "warnings": [],
+  "clippedFrames": [],
+  "duplicateFrames": [],
+  "positionJumps": [],
+  "seamDifference": 0.041,
+  "adjacentDifferences": [
+    0.0508,
+    0.0359,
+    0.0582,
+    0.0637,
+    0.078,
+    0.0731,
+    0.0596
+  ],
+  "paletteDistances": [
+    0.283,
+    0.3105,
+    0.3,
+    0.3095,
+    0.2731,
+    0.3128,
+    0.323,
+    0.2662
+  ],
+  "paletteReference": "master",
+  "identityReview": "Compare asymmetric markings, silhouette and accessories with the confirmed master.",
+  "removedGroundLines": []
+}

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "petId": "beagle",
+  "species": "dog",
+  "actionId": "wag_tail",
+  "version": 1,
+  "direction": "right",
+  "styleVersion": "v1",
+  "actionVersion": "v2",
+  "frameCount": 6,
+  "columns": 3,
+  "rows": 2,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "pivotX": 0.5,
+  "pivotY": 0.125,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "durationsMs": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "preview": "preview.gif",
+  "atlas": "atlas.png",
+  "frames": [
+    {
+      "index": 0,
+      "file": "frames/000.png",
+      "durationMs": 100,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        44,
+        102,
+        473,
+        428
+      ],
+      "x": 12,
+      "y": 33,
+      "width": 104,
+      "height": 79,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 1,
+      "file": "frames/001.png",
+      "durationMs": 100,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        72,
+        97,
+        465,
+        428
+      ],
+      "x": 16,
+      "y": 32,
+      "width": 95,
+      "height": 80,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 2,
+      "file": "frames/002.png",
+      "durationMs": 100,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        67,
+        73,
+        459,
+        428
+      ],
+      "x": 16,
+      "y": 26,
+      "width": 95,
+      "height": 86,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 3,
+      "file": "frames/003.png",
+      "durationMs": 100,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        80,
+        75,
+        473,
+        428
+      ],
+      "x": 16,
+      "y": 26,
+      "width": 95,
+      "height": 86,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 4,
+      "file": "frames/004.png",
+      "durationMs": 100,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        75,
+        99,
+        465,
+        428
+      ],
+      "x": 16,
+      "y": 32,
+      "width": 95,
+      "height": 80,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 5,
+      "file": "frames/005.png",
+      "durationMs": 100,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        67,
+        104,
+        459,
+        428
+      ],
+      "x": 16,
+      "y": 33,
+      "width": 95,
+      "height": 79,
+      "groundOffsetPx": 0
+    }
+  ],
+  "quality": "quality.json",
+  "sourceType": "png",
+  "originals": [
+    "raw-original.png"
+  ],
+  "atlasSha256": "dec82e3fbbeffd8c5b77d8d0cd8e0e591af02450b1f1df342d46f5b249bee893",
+  "sha256": {
+    "atlas.png": "dec82e3fbbeffd8c5b77d8d0cd8e0e591af02450b1f1df342d46f5b249bee893",
+    "frames/000.png": "886b68e3f3e694e2e2563ae460c034d081c3711dc2c67ed02e693a2e07891712",
+    "frames/001.png": "e0d560527005aeaa18821145d20fd2528f2687d042831c8f5a19aa0663423873",
+    "frames/002.png": "d2ab04deaf8675a61ac7ac25eade876fe6513d4ef7807cc7447b6c92559f4371",
+    "frames/003.png": "16e21e1fb78d14d4d93a40a220bac88ec23386e07da7e79456141d40090fe3d8",
+    "frames/004.png": "f1f19d3c43e7fcb01a8f351a81e55bc3ebcf134cb96ce31df659724b6d5c2c7e",
+    "frames/005.png": "f43c709ca1f4e5428c1bd691b89d2eadb9a3c0cc5beab30d2d3ac34b7c031533",
+    "preview.gif": "382f1760c7a8f889880d34b8761d56d33a306c3b33b61492d7f66e85a6e66900",
+    "quality.json": "eeb1aaad27cb8c634b01e19afba165a1cae5c45d405c133e11d6e9c7a42233db",
+    "raw-original.png": "f78a096dca50d7d0e990c852fbdd96660c94e597b5d659641433a7d95765642a"
+  },
+  "loopMode": "loop",
+  "loopCount": 0,
+  "startPose": "standing",
+  "endPose": "standing",
+  "distancePerCycle": 0,
+  "allowedNext": [
+    "idle",
+    "walk",
+    "run",
+    "jump",
+    "sit_down",
+    "scratch",
+    "stretch",
+    "turn",
+    "yawn",
+    "look_around",
+    "wag_tail",
+    "pant",
+    "shake",
+    "head_tilt",
+    "sniff",
+    "ear_flick",
+    "eat",
+    "drink",
+    "play_bow"
+  ]
+}

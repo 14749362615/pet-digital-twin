@@ -1,0 +1,645 @@
+{
+  "version": "v2",
+  "anatomy": {
+    "cat": {
+      "en": "Flexible spine, compact planted paws, feline shoulder glide. The long or short tail follows the photographed animal.",
+      "zh": "保持猫科柔韧脊柱、紧凑脚掌及肩胛滑动。尾巴形态以照片为准。"
+    },
+    "dog": {
+      "en": "Use the dog's own limb length, hocks, muzzle, ear carriage and tail. Drive gait through hind legs with stable paw contact.",
+      "zh": "保持该犬真实腿长、跗关节、口鼻、耳形与尾巴，以后肢推进、脚掌稳定着地。"
+    }
+  },
+  "actions": {
+    "idle": {
+      "label": "自然呼吸",
+      "species": "both",
+      "frameCount": 4,
+      "columns": 2,
+      "rows": 2,
+      "durationMs": 250,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Inhale gently; raise the chest a pixel, blink, then exhale.",
+        "zh": "轻轻吸气，胸部微抬，眨眼，再呼气。"
+      }
+    },
+    "walk": {
+      "label": "行走",
+      "species": "both",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 110,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0.75,
+      "description": {
+        "en": "Show contact, loading, passing and lift for alternating legs; keep a four-beat gait.",
+        "zh": "四足依次着地、承重、经过、抬起，保持四拍自然步态。"
+      }
+    },
+    "run": {
+      "label": "奔跑",
+      "species": "both",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 75,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 1.35,
+      "description": {
+        "en": "Gather the limbs, push off the hindquarters, suspend, reach with forepaws, land and gather.",
+        "zh": "收腿、后肢推进、腾空、前爪伸展、着地、再收腿。"
+      }
+    },
+    "jump": {
+      "label": "跳跃",
+      "species": "both",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 95,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Crouch, drive through hind paws, lift above the fixed ground, reach apex, descend, land, settle.",
+        "zh": "下蹲，后足发力，离开固定地面，至最高点，下落，着地，稳定。"
+      }
+    },
+    "sit_down": {
+      "label": "坐下",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 130,
+      "loopMode": "transition",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "sitting",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Plant forepaws, fold rear legs, lower hips, straighten the spine to a seated rest.",
+        "zh": "前足着地，弯曲后腿，臀部下降，以坐姿稳定身体。"
+      }
+    },
+    "sitting": {
+      "label": "坐姿待机",
+      "species": "both",
+      "frameCount": 4,
+      "columns": 2,
+      "rows": 2,
+      "durationMs": 260,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "sitting",
+      "endPose": "sitting",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Keep hips grounded and front paws still; shift ears and breathe.",
+        "zh": "臀部和前足保持位置，轻动耳朵并呼吸。"
+      }
+    },
+    "stand_up": {
+      "label": "坐姿起身",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 135,
+      "loopMode": "transition",
+      "loopCount": 1,
+      "startPose": "sitting",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Lean chest forward, unfold hind legs, lift hips, distribute weight over four planted paws.",
+        "zh": "重心前移，展开后腿，抬起臀部，四爪均匀承重。"
+      }
+    },
+    "lie_down": {
+      "label": "趴下",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 140,
+      "loopMode": "transition",
+      "loopCount": 1,
+      "startPose": "sitting",
+      "endPose": "lying",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Slide forepaws ahead, bend elbows, lower breastbone, settle hind legs.",
+        "zh": "前爪探出，屈肘，胸腹着地，后腿随之放松。"
+      }
+    },
+    "lying": {
+      "label": "趴姿休息",
+      "species": "both",
+      "frameCount": 4,
+      "columns": 2,
+      "rows": 2,
+      "durationMs": 270,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "lying",
+      "endPose": "lying",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Keep chest near the ground; ears tip slightly and flanks breathe.",
+        "zh": "胸贴近地面，耳尖微倾，侧腹随呼吸起伏。"
+      }
+    },
+    "rise": {
+      "label": "趴姿起坐",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 130,
+      "loopMode": "transition",
+      "loopCount": 1,
+      "startPose": "lying",
+      "endPose": "sitting",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Lift the head, bring front paws under the shoulders, push the chest upright into sitting.",
+        "zh": "抬头，前爪收至肩下，撑起胸口回到坐姿。"
+      }
+    },
+    "curl_up": {
+      "label": "蜷缩",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 145,
+      "loopMode": "transition",
+      "loopCount": 1,
+      "startPose": "lying",
+      "endPose": "curled",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Tuck forepaws, turn head toward ribs, curve spine, wrap tail around paws as its real length permits.",
+        "zh": "收前足，头向肋侧转，弯背，依真实尾长将尾巴自然贴近脚掌。"
+      }
+    },
+    "sleep": {
+      "label": "睡觉",
+      "subjectScale": 0.70,
+      "species": "both",
+      "frameCount": 4,
+      "columns": 2,
+      "rows": 2,
+      "durationMs": 350,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "curled",
+      "endPose": "curled",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Keep eyes closed. Lift and lower only the ribcage in a gentle breath.",
+        "zh": "闭目，随轻缓呼吸升降胸廓。"
+      }
+    },
+    "wake_up": {
+      "label": "睡醒",
+      "species": "both",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 135,
+      "loopMode": "transition",
+      "loopCount": 1,
+      "startPose": "curled",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Open eyes, lift head, uncoil tail and back, unfold paws, push up into standing.",
+        "zh": "睁眼抬头，伸展尾巴和弯曲的背部，展开脚掌，起身站立。"
+      }
+    },
+    "scratch": {
+      "label": "挠痒",
+      "species": "both",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 100,
+      "loopMode": "finite",
+      "loopCount": 2,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Shift onto three paws, raise a hind paw, stroke below ear, lower it and rebalance.",
+        "zh": "三足承重，抬一只后足挠耳后，放下并恢复平衡。"
+      }
+    },
+    "stretch": {
+      "label": "伸懒腰",
+      "species": "both",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 130,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Reach forepaws forward, lower shoulders, extend the spine, recover step by step.",
+        "zh": "前足前伸，降低肩部，舒展脊柱，逐步收回。"
+      }
+    },
+    "turn": {
+      "label": "转身",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 105,
+      "loopMode": "transition",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Turn the head around, pivot forepaws then hindquarters, finish facing the opposite direction. Redraw asymmetry as it becomes visible.",
+        "zh": "先转头，再依次转动前足与后躯，最终朝反方向；随视角变化分别绘制两侧花纹。"
+      }
+    },
+    "yawn": {
+      "label": "打哈欠",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 150,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Tilt the head up, open jaw, hold briefly, close mouth and relax.",
+        "zh": "微抬头，张口，短暂停留，合口放松。"
+      }
+    },
+    "look_around": {
+      "label": "环顾",
+      "species": "both",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 150,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Keep feet planted; rotate ears then head left, sweep back to center and right, return.",
+        "zh": "保持脚掌位置，耳朵与头依次转向左、中央、右，再回复。"
+      }
+    },
+    "lick_paw": {
+      "label": "舔爪",
+      "species": "cat",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 125,
+      "loopMode": "finite",
+      "loopCount": 2,
+      "startPose": "sitting",
+      "endPose": "sitting",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Raise one forepaw to the muzzle, extend and retract tongue, lower paw.",
+        "zh": "将一只前足抬到口边，舌头伸出收回，再放下前足。"
+      }
+    },
+    "wash_face": {
+      "label": "洗脸",
+      "species": "cat",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 135,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "sitting",
+      "endPose": "sitting",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Moisten forepaw, sweep over cheek and ear, then settle.",
+        "zh": "舔湿前爪，擦过面颊与耳部，再归位。"
+      }
+    },
+    "groom": {
+      "label": "舔毛",
+      "species": "cat",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 125,
+      "loopMode": "finite",
+      "loopCount": 2,
+      "startPose": "sitting",
+      "endPose": "sitting",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Turn head to shoulder, lick fur in short strokes, straighten.",
+        "zh": "头转向肩部，短促地梳舔毛发后回正。"
+      }
+    },
+    "arch_back": {
+      "label": "弓背",
+      "species": "cat",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 130,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Draw feet under torso, raise spine in a smooth arc, then relax.",
+        "zh": "脚掌收近身体，平滑弓起脊背，再放松。"
+      }
+    },
+    "tail_sway": {
+      "label": "摆尾",
+      "species": "cat",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 150,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Pulse tail tip softly from side to side with delayed follow-through from the base.",
+        "zh": "尾根带动尾尖轻缓左右摆动，末端略迟。"
+      }
+    },
+    "knead": {
+      "label": "踩奶",
+      "species": "cat",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 135,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Alternately flex the left and right forepaw, pressing in then releasing each pad.",
+        "zh": "左右前足交替屈伸，各自压下肉垫再松开。"
+      }
+    },
+    "side_rest": {
+      "label": "侧躺",
+      "species": "cat",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 165,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "lying",
+      "endPose": "lying",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Roll gently onto one flank, extend hind legs, then return to chest.",
+        "zh": "侧身轻躺，伸出后腿，再回到俯卧。"
+      }
+    },
+    "alert": {
+      "label": "警觉",
+      "species": "cat",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 110,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Lift head and orient both ears toward a sound; pause then relax.",
+        "zh": "抬头，双耳朝向声音，停顿后放松。"
+      }
+    },
+    "tail_up": {
+      "label": "竖尾",
+      "species": "cat",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 130,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Lift tail from base to tip, softly hook the end, lower to neutral.",
+        "zh": "从尾根向尾尖依次抬起，尾端微弯，再自然落下。"
+      }
+    },
+    "wag_tail": {
+      "label": "摇尾巴",
+      "species": "dog",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 100,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Swing tail from the base; hips follow slightly on the return stroke.",
+        "zh": "由尾根带动尾巴往复摆动，臀部顺势微转。"
+      }
+    },
+    "pant": {
+      "label": "喘气",
+      "species": "dog",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 135,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Open mouth, relax tongue, pulse the chest gently with shallow breaths.",
+        "zh": "张口，舌头自然外伸，胸部随浅呼吸起伏。"
+      }
+    },
+    "shake": {
+      "label": "抖身",
+      "species": "dog",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 85,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Start rotation at the head, ripple shoulders, trunk and tail, ears settling last.",
+        "zh": "从头部开始旋转，依次传至肩、躯干和尾部，耳朵最后稳定。"
+      }
+    },
+    "head_tilt": {
+      "label": "歪头",
+      "species": "dog",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 145,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Focus ahead, cock the head to one side, linger then return.",
+        "zh": "前视，轻轻侧歪头部，停顿后复位。"
+      }
+    },
+    "sniff": {
+      "label": "嗅闻",
+      "species": "dog",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 140,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Lower muzzle to ground, sweep a short arc, inhale, lift the head.",
+        "zh": "口鼻靠近地面，沿小弧线移动，嗅闻后抬头。"
+      }
+    },
+    "ear_flick": {
+      "label": "抖耳",
+      "species": "dog",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 100,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Rotate or twitch an ear within its natural range; let the ear settle.",
+        "zh": "按真实耳形轻转或抖动耳朵，随后归位。"
+      }
+    },
+    "side_lie": {
+      "label": "侧躺休息",
+      "species": "dog",
+      "frameCount": 6,
+      "columns": 3,
+      "rows": 2,
+      "durationMs": 155,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "lying",
+      "endPose": "lying",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Shift weight onto the flank, soften both hind legs, roll back to sternum.",
+        "zh": "重心移向侧身，放松后肢，再回到胸卧。"
+      }
+    },
+    "eat": {
+      "label": "低头进食",
+      "species": "both",
+      "frameCount": 4,
+      "columns": 2,
+      "rows": 2,
+      "durationMs": 240,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Stand at the food bowl, lower the muzzle and chew in small bites. Draw the animal only.",
+        "zh": "在食碗边站稳，低头小口取食并咀嚼。只绘制宠物，食碗由场景提供。"
+      }
+    },
+    "drink": {
+      "label": "低头喝水",
+      "species": "both",
+      "frameCount": 4,
+      "columns": 2,
+      "rows": 2,
+      "durationMs": 175,
+      "loopMode": "loop",
+      "loopCount": 0,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Stand at the water bowl, lower the muzzle and lap with the tongue. Draw the animal only.",
+        "zh": "在水碗边站稳，低头伸舌舔水。只绘制宠物，水碗由场景提供。"
+      }
+    },
+    "play_bow": {
+      "label": "前腿伸展",
+      "species": "dog",
+      "frameCount": 8,
+      "columns": 4,
+      "rows": 2,
+      "durationMs": 135,
+      "loopMode": "once",
+      "loopCount": 1,
+      "startPose": "standing",
+      "endPose": "standing",
+      "distancePerCycle": 0,
+      "description": {
+        "en": "Slide forelegs out, lower chest keeping the hindquarters raised, then rise.",
+        "zh": "前腿伸出，保持后躯抬高并压低胸口，再起身。"
+      }
+    }
+  }
+}

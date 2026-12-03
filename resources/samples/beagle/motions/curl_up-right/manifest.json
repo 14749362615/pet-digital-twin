@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "petId": "beagle",
+  "species": "dog",
+  "actionId": "curl_up",
+  "version": 1,
+  "direction": "right",
+  "styleVersion": "v1",
+  "actionVersion": "v2",
+  "frameCount": 6,
+  "columns": 3,
+  "rows": 2,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "pivotX": 0.5,
+  "pivotY": 0.125,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "durationsMs": [
+    145,
+    145,
+    145,
+    145,
+    145,
+    145
+  ],
+  "preview": "preview.gif",
+  "atlas": "atlas.png",
+  "frames": [
+    {
+      "index": 0,
+      "file": "frames/000.png",
+      "durationMs": 145,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        32,
+        162,
+        479,
+        432
+      ],
+      "x": 12,
+      "y": 49,
+      "width": 104,
+      "height": 63,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 1,
+      "file": "frames/001.png",
+      "durationMs": 145,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        45,
+        174,
+        446,
+        434
+      ],
+      "x": 17,
+      "y": 52,
+      "width": 93,
+      "height": 60,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 2,
+      "file": "frames/002.png",
+      "durationMs": 145,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        52,
+        189,
+        406,
+        433
+      ],
+      "x": 23,
+      "y": 55,
+      "width": 82,
+      "height": 57,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 3,
+      "file": "frames/003.png",
+      "durationMs": 145,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        97,
+        178,
+        433,
+        414
+      ],
+      "x": 25,
+      "y": 57,
+      "width": 78,
+      "height": 55,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 4,
+      "file": "frames/004.png",
+      "durationMs": 145,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        86,
+        192,
+        407,
+        414
+      ],
+      "x": 26,
+      "y": 60,
+      "width": 75,
+      "height": 52,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 5,
+      "file": "frames/005.png",
+      "durationMs": 145,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        80,
+        194,
+        385,
+        415
+      ],
+      "x": 28,
+      "y": 61,
+      "width": 71,
+      "height": 51,
+      "groundOffsetPx": 0
+    }
+  ],
+  "quality": "quality.json",
+  "sourceType": "png",
+  "originals": [
+    "raw-original.png"
+  ],
+  "atlasSha256": "b4457d49817af6ec0828ce3cdbaf0e2da0e92af8c8bd4d4c3c4ac44d0e439526",
+  "sha256": {
+    "atlas.png": "b4457d49817af6ec0828ce3cdbaf0e2da0e92af8c8bd4d4c3c4ac44d0e439526",
+    "frames/000.png": "29e784010fb9e2ca29f891411d53616373b1c85c2d5854f835fbd40e38335f18",
+    "frames/001.png": "e2133f4c826a1aa3400365c8c7589fd77b0cdc4da8f09d620087e28733e294f8",
+    "frames/002.png": "92ff7cf52787e6e72075cf86fb8b54f5a5150ba67425900b83a4c05167c789d8",
+    "frames/003.png": "787be1f25068fabe7fa18e837039bbd8b32260af0bc0956b8231a8bee0789c9d",
+    "frames/004.png": "70ba6c57db5a6959b6076a08ffa3a6a76545f0b36559fef1393ba353fe237f41",
+    "frames/005.png": "2887e4364440a4c2291ced0529040581e79d739085f1229563993227f837fcd8",
+    "preview.gif": "07d22ac6506bb27630f66fc502b540455075b720eec150e3c28c1f33aea514b9",
+    "quality.json": "6501f8b4059dc129c64eaa02e7bff96d7a16996dae18f841bf981cd7dbad54c2",
+    "raw-original.png": "6f5600867886266b44bb2abca69e11e622cbd63df2b607970f3368e459aa37f4"
+  },
+  "loopMode": "transition",
+  "loopCount": 1,
+  "startPose": "lying",
+  "endPose": "curled",
+  "distancePerCycle": 0,
+  "allowedNext": [
+    "sleep",
+    "wake_up"
+  ]
+}
