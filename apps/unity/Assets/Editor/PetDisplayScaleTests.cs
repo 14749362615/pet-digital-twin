@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AnimalTwin.Editor
@@ -36,8 +37,67 @@ namespace AnimalTwin.Editor
                 }
                 Check(clip.pixelsPerUnit == 128 && clip.distancePerCycle == .75f && clip.durationsMs[0] == 110,
                     "显示比例不得改写素材的像素密度、步幅或帧时长。");
+                CheckLiveResize(texture, clip);
             }
             finally { UnityEngine.Object.DestroyImmediate(texture); }
+        }
+
+        static void CheckLiveResize(Texture2D texture, ClipDefinition clip)
+        {
+            const long utc = 1800000000;
+            const float dogScale = 1.68f;
+            var obj = new GameObject("比格犬体型验证");
+            var frame = AtlasStore.CreateFrame(texture, clip, 0, dogScale);
+            try
+            {
+                obj.transform.position = new Vector3(2, -.75f, 0);
+                var player = obj.AddComponent<PetPlayer>();
+                player.Initialize(null, new List<ClipDefinition>(), "dog");
+                var map = obj.AddComponent<Habitat>();
+                var actor = obj.AddComponent<PetBehaviour>();
+                actor.UtcNowOverride = () => utc;
+                var state = RoutineEngine.Create("dog", "dog", utc, 480);
+                var mask = RoutineEngine.Mask("sleep");
+                RoutineEngine.Choose(state, utc, mask);
+                Check(RoutineEngine.Enter(state, "sleep", utc, mask), "未能准备睡眠测试。");
+                var peers = new Dictionary<string, PetBehaviour> { { "dog", actor } };
+                actor.Bind(new Placement { pet_id = "dog", direction = "right", routine = state }, "dog", player,
+                    map, () => peers.Values);
+                var body = actor.VisibleSprite;
+                body.sprite = frame;
+                string before = JsonUtility.ToJson(actor.Routine);
+                Vector2 feet = actor.ObservationPosition;
+                foreach (float absolute in new[] { .5f, 2.25f, 3f, dogScale })
+                {
+                    actor.SetDisplayScale(absolute);
+                    Check(body.sprite == frame && Mathf.Approximately(body.bounds.size.x, absolute) &&
+                        Mathf.Approximately(body.bounds.size.y, absolute) && actor.ObservationPosition == feet &&
+                        JsonUtility.ToJson(actor.Routine) == before, "即时调整须保持同一帧、落脚点和原睡眠进度。");
+                }
+                actor.SetDisplayScale(9);
+                actor.SetDisplayScale(float.NaN); actor.SetDisplayScale(float.NegativeInfinity);
+                Check(actor.ObservationScale == PetPlayer.MaxDisplayScale, "非有限数值不能改变已设置的体型。");
+                actor.SetDisplayScale(-1);
+                Check(actor.ObservationScale == PetPlayer.MinDisplayScale, "最小体型应被限制到有效范围。");
+
+                state.current = "return_home"; state.startedUtc = utc;
+                obj.SendMessage("StartPresentation", "return_home");
+                var crossing = actor.VisibleSprite;
+                var person = obj.transform.Find("玄关/模拟家庭成员").GetComponent<SpriteRenderer>();
+                var humanBounds = person.bounds;
+                var crossingFeet = actor.ObservationPosition;
+                Check(crossing != body && crossing.sprite == frame && person.enabled, "归家途中应显示宠物替身与家人。");
+                actor.SetDisplayScale(3);
+                Check(Mathf.Approximately(crossing.bounds.size.x, 3) &&
+                    Vector2.Distance(actor.ObservationPosition, crossingFeet) < .0001f &&
+                    Vector3.Distance(person.bounds.center, humanBounds.center) < .0001f &&
+                    Vector3.Distance(person.bounds.size, humanBounds.size) < .0001f,
+                    "调整途中犬的体型不能移动玄关通行路径或缩放家人。");
+                obj.SendMessage("ResetPresentation");
+                Check(actor.VisibleSprite == body && Mathf.Approximately(body.bounds.size.x, 3),
+                    "结束出入门表现时，宠物应保持选定的体型。");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(obj); UnityEngine.Object.DestroyImmediate(frame); }
         }
     }
 }

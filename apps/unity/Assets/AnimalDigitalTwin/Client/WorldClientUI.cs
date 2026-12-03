@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 using static AnimalTwin.ObservationArt;
 
@@ -13,6 +14,8 @@ namespace AnimalTwin
         int firstCard;
         string lastCardSelection, lastClock, clockDigits;
         Rect drawnNotice;
+        int scaleDrag;
+        PetBehaviour scaleSubject;
 
         const float DockHeight = 88;
         bool NarrowHud => Screen.width < 620;
@@ -22,17 +25,29 @@ namespace AnimalTwin
             : new Rect(0, 0, Screen.width, Screen.height);
         bool HudIsModal => !signedIn || showMore || worldConflict;
         Rect ClockRect => new Rect(Screen.width - 171, 14, 155, 42);
+        Rect ScalePanel
+        {
+            get
+            {
+                float width = Mathf.Min(288, Screen.width - 24);
+                return new Rect(Screen.width - 16 - width, ClockRect.yMax + 8, width, 86);
+            }
+        }
         Rect MoreRect => new Rect(Screen.width - Mathf.Min(435, Screen.width - 20) - 10, 10,
             Mathf.Min(435, Screen.width - 20), Mathf.Max(42, Screen.height - 20));
         bool PointerOverHabitatUI(Vector2 screenPoint)
         {
             if (HudIsModal) return true;
             var p = new Vector2(screenPoint.x, Screen.height - screenPoint.y);
-            return p.y >= Screen.height - FooterHeight || ClockRect.Contains(p) ||
+            return scaleDrag != 0 || p.y >= Screen.height - FooterHeight || ClockRect.Contains(p) || ScalePanel.Contains(p) ||
                 (!string.IsNullOrEmpty(status) && drawnNotice.Contains(p));
         }
 
-        void OnApplicationFocus(bool focus) { if (focus) HabitatLocalClock.Invalidate(); }
+        void OnApplicationFocus(bool focus)
+        {
+            if (focus) HabitatLocalClock.Invalidate();
+            else scaleSubject = null;
+        }
         static GUIStyle TextStyle(Font font, int size, Color color, bool bold = false,
                                   TextAnchor anchor = TextAnchor.MiddleLeft, bool wrap = false)
         {
@@ -98,6 +113,7 @@ namespace AnimalTwin
             Styles();
             if (!signedIn)
             {
+                EndScaleDrag();
                 if (portraits) portraits.Bind(null, 0);
                 showMore = false; firstCard = 0; lastCardSelection = null;
                 DrawClock(); DrawSignIn();
@@ -110,6 +126,8 @@ namespace AnimalTwin
             bool modal = showMore || worldConflict;
             GUI.enabled = !modal && !busy;
             DrawDock();
+            if (!modal) DrawScalePanel();
+            else EndScaleDrag();
             GUI.enabled = true;
             DrawClock();
             if (!modal) DrawNotice();
@@ -130,6 +148,63 @@ namespace AnimalTwin
             GUI.Label(new Rect(r.x + 39, r.y, 51, r.height), "本地时间", secondaryText);
             secondaryText.normal.textColor = prior;
             GUI.Label(new Rect(r.x + 90, r.y, 58, r.height), clockDigits, clockText);
+        }
+
+        void EndScaleDrag()
+        {
+            if (scaleDrag != 0 && GUIUtility.hotControl == scaleDrag) GUIUtility.hotControl = 0;
+            scaleDrag = 0;
+            scaleSubject = null;
+        }
+
+        void DrawScalePanel()
+        {
+            Rect r = ScalePanel;
+            var pet = selected == null ? null : Array.Find(pets, p => p.id == selected);
+            PetBehaviour actor = null;
+            if (pet != null) residents.TryGetValue(pet.id, out actor);
+            if (scaleDrag != 0 && (!GUI.enabled || !scaleSubject || scaleSubject != actor || GUIUtility.hotControl != scaleDrag))
+                EndScaleDrag();
+            Surface(r, Paper, Line, 9);
+            GUI.Label(new Rect(r.x + 13, r.y + 3, 62, 28), "体型倍率", secondaryText);
+            GUI.Label(new Rect(r.x + 80, r.y + 3, Mathf.Max(1, r.width - 160), 28), pet?.DisplayName ?? "", itemName);
+            if (!actor)
+            {
+                GUI.Label(new Rect(r.x + 13, r.y + 35, r.width - 26, 28),
+                    pet == null ? "请选择已入住的宠物" : "这只宠物入住后可调节", secondaryText);
+                return;
+            }
+            const float min = PetPlayer.MinDisplayScale, max = PetPlayer.MaxDisplayScale;
+            float left = r.x + 16, right = r.xMax - 16, trackY = r.y + 44;
+            Rect touch = new Rect(r.x + 5, trackY - 14, r.width - 10, 28);
+            int id = GUIUtility.GetControlID(0x50455453, FocusType.Passive, touch);
+            var e = Event.current;
+            var type = e.GetTypeForControl(id);
+            if (GUI.enabled && type == EventType.MouseDown && e.button == 0 && touch.Contains(e.mousePosition))
+            {
+                GUIUtility.hotControl = scaleDrag = id;
+                scaleSubject = actor;
+            }
+            if (scaleDrag == id && (type == EventType.MouseDown || type == EventType.MouseDrag || type == EventType.MouseUp))
+            {
+                float raw = Mathf.Lerp(min, max, Mathf.InverseLerp(left, right, e.mousePosition.x));
+                float snapped = Mathf.RoundToInt(raw * 100) / 100f;
+                if (!Mathf.Approximately(GetPetScale(actor), snapped)) SetPetScale(actor, snapped);
+                if (type == EventType.MouseUp) EndScaleDrag();
+                e.Use();
+            }
+            float value = GetPetScale(actor);
+            GUI.Label(new Rect(r.xMax - 76, r.y + 3, 68, 28), value.ToString("0.00", CultureInfo.InvariantCulture) + " 倍", centerText);
+            float knob = Mathf.Lerp(left, right, Mathf.InverseLerp(min, max, value));
+            Box(new Rect(left, trackY - 2, right - left, 4), Line, 2);
+            Box(new Rect(left, trackY - 2, knob - left, 4), Leaf, 2);
+            Surface(new Rect(knob - 8, trackY - 8, 16, 16), scaleDrag == id ? Sage : White, Leaf, 8);
+            GUI.Label(new Rect(left - 8, r.y + 58, 39, 22), min.ToString("0.00", CultureInfo.InvariantCulture), miniText);
+            GUI.Label(new Rect(right - 31, r.y + 58, 39, 22), max.ToString("0.00", CultureInfo.InvariantCulture), miniText);
+            var reset = new Rect(r.center.x - 40, r.y + 58, 80, 23);
+            Surface(reset, reset.Contains(e.mousePosition) ? Sage : White, Line, 5);
+            GUI.Label(reset, "恢复默认", miniText);
+            if (Hit(reset)) ResetPetScale(actor);
         }
 
         void DrawDock()
@@ -247,6 +322,7 @@ namespace AnimalTwin
             float width = Mathf.Min(432, Screen.width - 24);
             float top = ClockRect.x < width + 26 ? ClockRect.yMax + 8 : 14;
             float height = Mathf.Max(40, readingText.CalcHeight(new GUIContent(message), width - 54) + 18);
+            if (new Rect(12, top, width, height).Overlaps(ScalePanel)) top = ScalePanel.yMax + 8;
             drawnNotice = new Rect(12, top, width, height);
             Surface(drawnNotice, Paper, Line, 8);
             GUI.Label(new Rect(drawnNotice.x + 12, top + 6, width - 52, height - 12), message, readingText);

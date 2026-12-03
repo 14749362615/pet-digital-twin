@@ -21,6 +21,8 @@ namespace AnimalTwin
         WorldState baseline;
         int generation, revision, savedRevision;
         float nextSave;
+        float saveScalePreferencesAt = -1f;
+        string scalePreferencePrefix;
         Task saving;
         Vector2 detailsScroll;
 
@@ -49,6 +51,7 @@ namespace AnimalTwin
         {
             address = server; email = account;
             api?.Dispose(); api = new WorldApi(address);
+            scalePreferencePrefix = "pet-display-scale/" + new Uri(address.Trim()).GetLeftPart(UriPartial.Authority) + "/";
             await api.SignIn(email.Trim(), secret); password = "";
             try { await Refresh(); }
             catch { try { await api.SignOut(); } finally { ClearSession(); } throw; }
@@ -123,6 +126,7 @@ namespace AnimalTwin
                 residents[p.pet_id] = mind;
                 mind.Changed = () => revision++;
                 mind.Bind(p, manifest.species, player, habitat, () => residents.Values);
+                mind.SetDisplayScale(PlayerPrefs.GetFloat(scalePreferencePrefix + mind.Id, player.DisplayScale));
                 problems.Remove(p.pet_id);
             }
             catch (Exception e)
@@ -199,6 +203,7 @@ namespace AnimalTwin
         }
         void ClearSession()
         {
+            SaveScalePreferences();
             ClearResidents(); placements.Clear(); problems.Clear(); pets = Array.Empty<PetInfo>();
             selected = null; signedIn = false; api?.Dispose(); api = null;
             password = ""; revision = savedRevision = 0;
@@ -236,6 +241,7 @@ namespace AnimalTwin
 
         void Update()
         {
+            if (saveScalePreferencesAt >= 0 && Time.unscaledTime >= saveScalePreferencesAt) SaveScalePreferences();
             if (!signedIn || busy || worldConflict || quitting) return;
             if (Time.realtimeSinceStartup > nextSave)
             {
@@ -243,6 +249,29 @@ namespace AnimalTwin
                 if (saving == null && savedRevision != revision) SaveInBackground();
             }
             HandleObservationInput();
+        }
+
+        internal float GetPetScale(PetBehaviour pet) => pet.ObservationScale;
+
+        internal void SetPetScale(PetBehaviour pet, float value)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value)) return;
+            float scale = Mathf.Round(Mathf.Clamp(value, PetPlayer.MinDisplayScale, PetPlayer.MaxDisplayScale) * 100f) / 100f;
+            if (Mathf.Approximately(pet.ObservationScale, scale)) return;
+            pet.SetDisplayScale(scale);
+            string key = scalePreferencePrefix + pet.Id;
+            if (Mathf.Approximately(scale, PetPlayer.ScaleForSpecies(pet.Routine.species))) PlayerPrefs.DeleteKey(key);
+            else PlayerPrefs.SetFloat(key, scale);
+            saveScalePreferencesAt = Time.unscaledTime + .4f;
+        }
+
+        internal void ResetPetScale(PetBehaviour pet) => SetPetScale(pet, PetPlayer.ScaleForSpecies(pet.Routine.species));
+
+        void SaveScalePreferences()
+        {
+            if (saveScalePreferencesAt < 0) return;
+            PlayerPrefs.Save();
+            saveScalePreferencesAt = -1f;
         }
         async void SaveInBackground()
         {

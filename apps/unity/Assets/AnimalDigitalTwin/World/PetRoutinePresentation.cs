@@ -9,6 +9,9 @@ namespace AnimalTwin
         float shownSince, nextGesture;
         int groomingPass;
         SpriteRenderer companionArt, doorPet;
+        Transform doorwayStage;
+        float poseStretch = 1;
+        float BodyMultiplier => ObservationScale / AtlasScale;
         bool outside, releasedEntry;
         static readonly Vector2 ExitOffset = new Vector2(-1.05f, .65f);
 
@@ -24,11 +27,29 @@ namespace AnimalTwin
 
         void ResetPresentation()
         {
-            transform.localScale = Vector3.one; transform.localRotation = Quaternion.identity;
+            SetPoseStretch(1); transform.localRotation = Quaternion.identity;
             if (companionArt) companionArt.enabled = false;
             if (doorPet) doorPet.enabled = false;
             if (sprite) sprite.enabled = true;
             outside = false;
+        }
+
+        void SetPoseStretch(float stretch)
+        {
+            poseStretch = stretch;
+            float scale = BodyMultiplier;
+            transform.localScale = new Vector3(scale, scale * stretch, 1);
+        }
+
+        void ResizePresentation()
+        {
+            SetPoseStretch(poseStretch);
+            if (!doorwayStage) return;
+            // Door positions and the human stay in scene units. Only the crossing pet
+            // takes the same relative scale as its normal renderer.
+            float scale = BodyMultiplier;
+            doorwayStage.localScale = new Vector3(1 / scale, 1 / scale, 1);
+            doorPet.transform.localScale = new Vector3(scale, scale, 1);
         }
 
         void AnimateActivity()
@@ -57,7 +78,7 @@ namespace AnimalTwin
             else if (id == "scratch" || id == "litter") { angle = sign * 2.5f * wave; stretch -= .018f * wave; }
             else if (id == "play" && action == "idle") { angle = sign * 3 * Mathf.Sin(t * 2); stretch += .025f * wave; }
             transform.localRotation = Quaternion.Euler(0, 0, angle);
-            transform.localScale = new Vector3(1, stretch, 1);
+            SetPoseStretch(stretch);
             if (Time.unscaledTime < nextGesture || !Player.Settled) return;
             if (id == "groom")
             {
@@ -89,13 +110,16 @@ namespace AnimalTwin
         void EnsureDoorSprites()
         {
             if (companionArt) return;
+            doorwayStage = new GameObject("玄关").transform;
+            doorwayStage.SetParent(transform, false);
             var human = new GameObject("模拟家庭成员");
-            human.transform.SetParent(transform, false);
+            human.transform.SetParent(doorwayStage, false);
             companionArt = human.AddComponent<SpriteRenderer>();
             companionArt.sprite = HouseholdSprite(); companionArt.enabled = false;
             var dog = new GameObject("出入玄关的宠物");
-            dog.transform.SetParent(transform, false);
+            dog.transform.SetParent(doorwayStage, false);
             doorPet = dog.AddComponent<SpriteRenderer>(); doorPet.enabled = false;
+            ResizePresentation();
         }
 
         void DoorFrame(string id, float elapsed)
