@@ -60,6 +60,7 @@ namespace AnimalTwin.Editor
         {
             HabitatBuild.Prepare();
             HomeSceneTests.Run();
+            PetDisplayScaleTests.Run();
             HabitatCameraTests.Run();
             CheckChineseLabels();
             CheckChineseErrors();

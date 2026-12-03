@@ -16,7 +16,7 @@
 
 [逐动作审核结果](sample-qa.md) · [Unity 时间分布与真实服务测试](unity.md) · [Windows 住宅实机画面](../apps/unity/Verification/home-habitat.png)
 
-在 1080×720 下，按旧版视口、站姿首帧和像素密度换算，猫狗轮廓分别约高 33 和 32 像素。新版站姿在真实播放器中分别量得 98 和 94 像素，两只蜷睡时约为 52 和 55 像素。[两只宠物蜷睡时的画面](../apps/unity/Verification/home-sleep-1080.png)
+在 1080×720 窗口中，上一版猫与狗的站姿分别约高 98 和 94 像素。本次沿用原图，在客户端围绕脚底等比放大猫 1.17 倍、狗 1.68 倍。两只样例站在同一地面并使用同一镜头实测，切尔西约高 109 像素，比格犬约高 149 像素。倍率为展示默认值。[同地面站姿](../apps/unity/Verification/home-standing-scale.png) · [蜷睡画面](../apps/unity/Verification/home-sleep-1080.png)
 
 同分辨率实机对照展示猫在窗边、狗在水碗旁的场景。[1080×720 旧版](../apps/unity/Verification/before-focus-1080.png) · [1080×720 新版](../apps/unity/Verification/home-focus-1080.png) · [1366×768 旧版](../apps/unity/Verification/before-focus-1366.png) · [1366×768 新版](../apps/unity/Verification/home-habitat.png)
 
