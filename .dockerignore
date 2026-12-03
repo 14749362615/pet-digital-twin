@@ -1,0 +1,11 @@
+.git
+.venv
+.run
+.env
+var
+artifacts
+dist
+apps/unity
+tests
+**/__pycache__
+**/.pytest_cache

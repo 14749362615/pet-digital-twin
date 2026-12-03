@@ -1,0 +1,11 @@
+CREATE TABLE pet_routines (
+ pet_id TEXT PRIMARY KEY REFERENCES pets ON DELETE CASCADE,
+ snapshot TEXT NOT NULL
+);
+CREATE TABLE worlds_v4 (
+ user_id TEXT PRIMARY KEY REFERENCES users ON DELETE CASCADE, id TEXT UNIQUE NOT NULL,
+ scene TEXT NOT NULL DEFAULT 'home'
+);
+INSERT INTO worlds_v4 SELECT user_id,id,scene FROM worlds;
+DROP TABLE worlds;
+ALTER TABLE worlds_v4 RENAME TO worlds;

@@ -1,0 +1,60 @@
+name: animal-digital-twin
+x-runtime: &runtime
+  image: animal-digital-twin:0.1.0
+  build: .
+  init: true
+  restart: unless-stopped
+  volumes:
+    - habitat-data:/data
+  networks: [habitat]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+x-config: &config
+  TWIN_DATA_DIR: /data
+  OPENAI_VISION_MODEL: ${OPENAI_VISION_MODEL:-}
+  OPENAI_IMAGE_MODEL: ${OPENAI_IMAGE_MODEL:-}
+  OPENAI_IMAGE_SIZE: ${OPENAI_IMAGE_SIZE:-1024x1024}
+  OPENAI_IMAGE_QUALITY: ${OPENAI_IMAGE_QUALITY:-medium}
+  OPENAI_IMAGE_BACKGROUND: ${OPENAI_IMAGE_BACKGROUND:-transparent}
+  TWIN_PROMPT_VERSION: ${TWIN_PROMPT_VERSION:-v1}
+  TWIN_PROMPT_LANGUAGE: ${TWIN_PROMPT_LANGUAGE:-en}
+  TWIN_STYLE_VERSION: ${TWIN_STYLE_VERSION:-v1}
+  TWIN_ACTION_VERSION: ${TWIN_ACTION_VERSION:-v2}
+services:
+  api:
+    <<: *runtime
+    ports:
+      - "${TWIN_BIND_HOST:-127.0.0.1}:${TWIN_PORT:-8000}:8000"
+    environment:
+      <<: *config
+      TWIN_COOKIE_SECURE: ${TWIN_COOKIE_SECURE:-0}
+      TWIN_DAILY_JOBS: ${TWIN_DAILY_JOBS:-120}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 8s
+  worker:
+    <<: *runtime
+    command: ["python","-m","twin.server.worker"]
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      <<: *config
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_TIMEOUT_SECONDS: ${OPENAI_TIMEOUT_SECONDS:-180}
+      TWIN_JOB_TIMEOUT: ${TWIN_JOB_TIMEOUT:-900}
+      TWIN_USER_CONCURRENCY: ${TWIN_USER_CONCURRENCY:-2}
+      TWIN_REQUEST_COST_USD: ${TWIN_REQUEST_COST_USD:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sqlite3; sqlite3.connect('file:/data/twin.sqlite3?mode=ro',uri=True).execute('SELECT 1 FROM jobs LIMIT 1').fetchall()"]
+      interval: 20s
+      timeout: 4s
+      retries: 3
+volumes:
+  habitat-data:
+networks:
+  habitat:
+    driver: bridge
+

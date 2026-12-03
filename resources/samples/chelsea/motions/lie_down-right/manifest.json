@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "petId": "chelsea",
+  "species": "cat",
+  "actionId": "lie_down",
+  "version": 1,
+  "direction": "right",
+  "styleVersion": "v1",
+  "actionVersion": "v2",
+  "frameCount": 6,
+  "columns": 3,
+  "rows": 2,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "pivotX": 0.5,
+  "pivotY": 0.125,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "durationsMs": [
+    140,
+    140,
+    140,
+    140,
+    140,
+    140
+  ],
+  "preview": "preview.gif",
+  "atlas": "atlas.png",
+  "frames": [
+    {
+      "index": 0,
+      "file": "frames/000.png",
+      "durationMs": 140,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        104,
+        76,
+        413,
+        474
+      ],
+      "x": 26,
+      "y": 16,
+      "width": 75,
+      "height": 96,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 1,
+      "file": "frames/001.png",
+      "durationMs": 140,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        76,
+        95,
+        397,
+        474
+      ],
+      "x": 25,
+      "y": 20,
+      "width": 78,
+      "height": 92,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 2,
+      "file": "frames/002.png",
+      "durationMs": 140,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        37,
+        123,
+        401,
+        474
+      ],
+      "x": 20,
+      "y": 27,
+      "width": 88,
+      "height": 85,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 3,
+      "file": "frames/003.png",
+      "durationMs": 140,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        74,
+        131,
+        452,
+        440
+      ],
+      "x": 18,
+      "y": 37,
+      "width": 92,
+      "height": 75,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 4,
+      "file": "frames/004.png",
+      "durationMs": 140,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        43,
+        156,
+        442,
+        439
+      ],
+      "x": 15,
+      "y": 43,
+      "width": 97,
+      "height": 69,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 5,
+      "file": "frames/005.png",
+      "durationMs": 140,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        13,
+        180,
+        442,
+        440
+      ],
+      "x": 12,
+      "y": 49,
+      "width": 104,
+      "height": 63,
+      "groundOffsetPx": 0
+    }
+  ],
+  "quality": "quality.json",
+  "sourceType": "png",
+  "originals": [
+    "raw-original.png"
+  ],
+  "atlasSha256": "bd0683aff82eeff439459adeb537be25a4bb4fb492fe759f51ca9484ef812648",
+  "sha256": {
+    "atlas.png": "bd0683aff82eeff439459adeb537be25a4bb4fb492fe759f51ca9484ef812648",
+    "frames/000.png": "76fc0d4f3830bad1c812d74296467c506051df554831d74907cd010a11d52b36",
+    "frames/001.png": "ec579c843368b9c19a9d6fd67981d67ccd05ab0b5be24a35c97041422b1dfe5a",
+    "frames/002.png": "55327a874df5ed8f4a0a55fec9cb465f9550c9725717ec8c016fdebb54c41da7",
+    "frames/003.png": "2e8901a25bf5e83d43b1080aa77b5257a36743a1b8418e1fa6016daa3516889d",
+    "frames/004.png": "935a7f56ab0576bdc6957db2cbcd11ed69319c552ec7aa8ba9c8effc47092c7a",
+    "frames/005.png": "23e28eea93ba4c0c20702afabff8676c7a0fdec8ab13800dcb4d7cb6eaee8204",
+    "preview.gif": "0138cf2d13987b579af3706079a6ff923e22a8ec598707e965f4182a8d102f16",
+    "quality.json": "39f688fc8e9c165d9270d3467b3913c273ec2f2b966f914fa357bd1fa31a1403",
+    "raw-original.png": "c3e3599ea4f5122882a07d2b4c69c18327a33904c98c625f67c4d0b2d421f2ae"
+  },
+  "loopMode": "transition",
+  "loopCount": 1,
+  "startPose": "sitting",
+  "endPose": "lying",
+  "distancePerCycle": 0,
+  "allowedNext": [
+    "lying",
+    "rise",
+    "curl_up",
+    "side_rest"
+  ]
+}

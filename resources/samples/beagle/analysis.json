@@ -1,0 +1,46 @@
+{
+  "species": "dog",
+  "usable": true,
+  "samePet": "unknown",
+  "features": {
+    "possibleBreed": "比格犬，依据可见外观",
+    "primaryCoat": "棕、黑、白三色",
+    "secondaryCoat": "背部深色鞍斑，胸腹和四肢为白色",
+    "earShape": "下垂的棕色耳",
+    "hairLength": "短毛",
+    "earSize": "宽耳",
+    "noseColor": "深色",
+    "face": "棕色头部，白色口鼻",
+    "tailShape": "尾巴向上，末端为白色",
+    "proportions": "躯干较长，四肢紧凑",
+    "limbs": "白色小腿",
+    "accessories": "颈部深色项圈",
+    "identifyingMarks": "白尾尖、背部深色鞍斑、棕耳"
+  },
+  "unknown": [
+    "被遮挡一侧的独特花纹",
+    "准确眼色",
+    "背面花纹",
+    "品种血统"
+  ],
+  "warnings": [
+    "自然光下全身侧面可见，头部略低。另一侧和正面没有独立照片。"
+  ],
+  "photos": [
+    {
+      "photoIndex": 0,
+      "quality": "可用",
+      "lighting": "自然光",
+      "focus": "主体清晰",
+      "occlusion": "未见前景遮挡",
+      "completeness": "自然光下全身侧面可见，头部略低。另一侧和正面没有独立照片。",
+      "isPhotograph": true,
+      "animalCount": 1
+    }
+  ],
+  "provenance": {
+    "source": "Codex developer visual inspection of CC0 photograph",
+    "model": "model identifier unavailable",
+    "scope": "public development sample"
+  }
+}

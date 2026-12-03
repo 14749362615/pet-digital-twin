@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "petId": "beagle",
+  "species": "dog",
+  "actionId": "jump",
+  "version": 1,
+  "direction": "right",
+  "styleVersion": "v1",
+  "actionVersion": "v2",
+  "frameCount": 8,
+  "columns": 4,
+  "rows": 2,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "pivotX": 0.5,
+  "pivotY": 0.125,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "durationsMs": [
+    95,
+    95,
+    95,
+    95,
+    95,
+    95,
+    95,
+    95
+  ],
+  "preview": "preview.gif",
+  "atlas": "atlas.png",
+  "frames": [
+    {
+      "index": 0,
+      "file": "frames/000.png",
+      "durationMs": 95,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        70,
+        93,
+        399,
+        369
+      ],
+      "x": 15,
+      "y": 31,
+      "width": 97,
+      "height": 81,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 1,
+      "file": "frames/001.png",
+      "durationMs": 95,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        72,
+        117,
+        396,
+        369
+      ],
+      "x": 16,
+      "y": 38,
+      "width": 95,
+      "height": 74,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 2,
+      "file": "frames/002.png",
+      "durationMs": 95,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        61,
+        106,
+        394,
+        369
+      ],
+      "x": 15,
+      "y": 35,
+      "width": 98,
+      "height": 77,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 3,
+      "file": "frames/003.png",
+      "durationMs": 95,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        43,
+        68,
+        396,
+        308
+      ],
+      "x": 12,
+      "y": 23,
+      "width": 104,
+      "height": 71,
+      "groundOffsetPx": 18
+    },
+    {
+      "index": 4,
+      "file": "frames/004.png",
+      "durationMs": 95,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        49,
+        50,
+        398,
+        270
+      ],
+      "x": 12,
+      "y": 18,
+      "width": 103,
+      "height": 65,
+      "groundOffsetPx": 29
+    },
+    {
+      "index": 5,
+      "file": "frames/005.png",
+      "durationMs": 95,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        73,
+        75,
+        398,
+        344
+      ],
+      "x": 16,
+      "y": 26,
+      "width": 96,
+      "height": 79,
+      "groundOffsetPx": 7
+    },
+    {
+      "index": 6,
+      "file": "frames/006.png",
+      "durationMs": 95,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        66,
+        112,
+        395,
+        369
+      ],
+      "x": 15,
+      "y": 36,
+      "width": 97,
+      "height": 76,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 7,
+      "file": "frames/007.png",
+      "durationMs": 95,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        67,
+        99,
+        399,
+        369
+      ],
+      "x": 15,
+      "y": 32,
+      "width": 98,
+      "height": 80,
+      "groundOffsetPx": 0
+    }
+  ],
+  "quality": "quality.json",
+  "sourceType": "png",
+  "originals": [
+    "raw-original.png"
+  ],
+  "atlasSha256": "11732515b09522a61e88980a6c841911e842cd52df2ebe9ff71d8844ea2864d7",
+  "sha256": {
+    "atlas.png": "11732515b09522a61e88980a6c841911e842cd52df2ebe9ff71d8844ea2864d7",
+    "frames/000.png": "8c7fb424b276b4ce433c937363d15e4cf097ea8317325edeade9c83d3649b99a",
+    "frames/001.png": "4c0c353643f14a36f557780845407225a50b34bbf34370afcbccd875b35913ab",
+    "frames/002.png": "3b7b8be506f8abadf60927f05266ae9a3bad42a9613544d5c07b74fcadf6b819",
+    "frames/003.png": "2af0de3c50ad3de09cfe63eaba2831bb8499b0787323d08a089d8dfc6cd708fb",
+    "frames/004.png": "66db0db43bec9aa25fb6583b73597915eddfc26059dbc8a99da1f3d7f287f1df",
+    "frames/005.png": "b71a7f3566b1270df36759a21eac0a189a4d6b7458c26c515e533a3d0981aa5c",
+    "frames/006.png": "a6155d8a2d1a10e3418bceee986f3bb433cd91d3850177d205e684aacf318bf0",
+    "frames/007.png": "750e5f2e379d79b232ddd5a0315784d74d06d127210c3e032c4f3d6dcbecba87",
+    "preview.gif": "5d9c154483fbf5b9d9120cd53639acd5350a44ff5729cfe2bff13401ded56e7d",
+    "quality.json": "1e66f787a048da07dfdd1f09ba3201f52ed27eec62e8d8a89cbedf0ec489c419",
+    "raw-original.png": "6b0959c68a282a3b36e0fa7e42e7c32a6a62c6ef02b4fc0b2739b8282a9a6ce5"
+  },
+  "loopMode": "once",
+  "loopCount": 1,
+  "startPose": "standing",
+  "endPose": "standing",
+  "distancePerCycle": 0,
+  "allowedNext": [
+    "idle",
+    "walk",
+    "run",
+    "jump",
+    "sit_down",
+    "scratch",
+    "stretch",
+    "turn",
+    "yawn",
+    "look_around",
+    "wag_tail",
+    "pant",
+    "shake",
+    "head_tilt",
+    "sniff",
+    "ear_flick",
+    "eat",
+    "drink",
+    "play_bow"
+  ]
+}

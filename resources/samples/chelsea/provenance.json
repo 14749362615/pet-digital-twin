@@ -1,0 +1,303 @@
+{
+  "photo": {
+    "source": "https://scikit-image.org/docs/0.25.x/api/skimage.data.html#skimage.data.cat",
+    "creator": "Stefan van der Walt",
+    "license": "CC0-1.0"
+  },
+  "analysis": {
+    "source": "Developer visual analysis of the public real photograph in the Codex session",
+    "references": [
+      "photo.png"
+    ]
+  },
+  "master": {
+    "source": "Codex built-in GPT Image",
+    "modelVersion": "Not exposed by the built-in tool",
+    "parameters": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: identity-preserve. Make a single standard full-body pet portrait sprite from the reference photograph of a warm sandy tabby cat with amber-green eyes, M forehead, pale muzzle and brick-red nose. Body/tail are not visible; keep these simple natural sandy tabby without extra distinctive markings. The photograph is the sole identity reference. Original cozy countryside 2D pixel art. Three-quarter profile facing right, all four paws standing on same level, 2 to 2.5 heads tall, clean continuous dark warm single-pixel outline, few flat shaded color clusters, small block pixels, upper-left daylight. Render at apparent 72px pet resolution, integer nearest neighbor magnification, square transparent background with ample margin. One animal centered, no ground shadows, gradient, scenery, typography or graphic embellishments.",
+    "references": [
+      "photo.png"
+    ]
+  },
+  "views": {
+    "source": "Codex built-in GPT Image",
+    "modelVersion": "Not exposed by the built-in tool",
+    "parameters": {
+      "transparent_background": true
+    },
+    "prompt": "Use case: identity-preserve. For a developer sample of a real pet, make one perfectly regular 2 columns by 2 rows orthographic turnaround sprite sheet with transparent background, each quarter square holds exactly ONE full animal, roughly 65% of cell width, generous margins. Top left full front, top right full rear, bottom left left-facing side, bottom right right-facing side. Stance on all fours, proportions, colors, markings and pixel style fixed to reference 1, the curated master, and reference 2, the source photo. Independently draw both sides, do not flip markings. Simple clean warm dark outlines, upper-left lighting, same ground line within each cell, block pixel rendering. No labels, borders, shadows, decorations, duplicated tails, clipping, or text.",
+    "references": [
+      "master.png",
+      "photo.png"
+    ]
+  },
+  "motions": {
+    "idle-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 2 equally spaced columns by 2 equally spaced rows, 4 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: idle. Inhale gently; raise the chest a pixel, blink, then exhale. Starting pose standing, ending standing. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.png"
+      ]
+    },
+    "walk-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 4 equally spaced columns by 2 equally spaced rows, 8 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: walk. Show contact, loading, passing and lift for alternating legs; keep a four-beat gait. Starting pose standing, ending standing. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.png"
+      ]
+    },
+    "lick_paw-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserve sprite sheet. Output a transparent REGULAR GRID of 4 equally spaced columns by 2 equally spaced rows, 8 separate non-overlapping, full-body frames of one and the same pet. Reference 1 is the identity master, reference 2 its four angles, reference 3 the source photograph. Every frame faces right, one animal per equal cell in chronological reading order. Clip: lick_paw. Raise one forepaw to the muzzle, extend and retract tongue, lower paw. Starting pose sitting, ending sitting. Fixed camera, constant body size; fixed ground line within cells, except vertical displacement in jumps, full padding in every cell for paws, ears and tail. Original cozy pixel art, bold block outlines, upper-left lighting, true transparent background. Maintain identity, correct anatomy. Exclude text, labels, borders, drop shadows and background.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.png"
+      ]
+    },
+    "sit_down-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity preserving pose transition sprite sheet of Chelsea the photographed tabby. Image 1 master identity, 2 turnaround, 3 primary real photograph, 4 exact seated anchor. Start with the full standing profile in image 1, hindquarters descend frame by frame to sit; end exactly in the seated posture from image 4. Six frames, THREE equal columns and TWO equal rows. All face right, full body including ears and feet within each cell. Fixed camera, paw ground level and consistent scale. True transparent background, blocky pixel art, unchanged golden eyes and markings. No painted floor line or shadow or labels.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.png",
+        "motions/lick_paw-right/frames/000.png"
+      ]
+    },
+    "stand_up-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity preserving pose transition sprite sheet of Chelsea the photographed tabby. Image 1 master identity, 2 turnaround, 3 primary real photograph, 4 exact seated anchor. Start exactly in the seated posture from image 4, lift hips gradually, extend both hind legs; end fully standing in the pose of reference 1. Six frames, THREE equal columns and TWO equal rows. All face right, full body including ears and feet within each cell. Fixed camera, paw ground level and consistent scale. True transparent background, blocky pixel art, unchanged golden eyes and markings. No painted floor line or shadow or labels.",
+      "references": [
+        "master.png",
+        "views.png",
+        "photo.png",
+        "motions/lick_paw-right/frames/000.png"
+      ]
+    },
+    "lie_down-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserving pixelart animation sprite asset for the specific golden striped tabby cat with olive eyes in the reference turnaround. Return a transparent sprite sheet ONLY, every pose in identical RIGHT-facing side profile in every frame. Exactly 6 full-body sprites, 3 columns x 2 rows of equal cells, reading order left to right then down. Action lie_down: starts sitting upright; lowers chest and tucks legs, ends lying horizontally with head up. Natural anatomical continuous transitions, real consecutive frames with meaningful visibly different key poses while preserving the identity, markings and scale. One pet centered in each equal cell with generous uniform padding. Ground line fixed per row; no shadows, text, labels, borders, objects or other animals. Same charming, crisp subtle pixelated art as reference.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "c3e3599ea4f5122882a07d2b4c69c18327a33904c98c625f67c4d0b2d421f2ae",
+      "original": {
+        "path": "sources/generated/lie_down-right.png",
+        "sha256": "3fbba215084e89dbd56187b20e9eb8b94fcf8a55f6d4218ceb43c3f2a0437164"
+      },
+      "cleanup": {
+        "method": "Per-cell alpha cleanup of horizontal guide at paw baseline. Preserve two band rows under body contact mask from start row minus two. Clear alpha below the preserved rows.",
+        "bandStartRows": [
+          472,
+          472,
+          472,
+          438,
+          437,
+          438
+        ],
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    "curl_up-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserving pixelart animation sprite asset for the specific golden striped tabby cat with olive eyes in the reference turnaround. Return a transparent sprite sheet ONLY, every pose in identical RIGHT-facing side profile in every frame. Exactly 6 full-body sprites, 3 columns x 2 rows of equal cells, reading order left to right then down. Action curl_up: starts lying horizontally head up then draws paws inward and curls nose against side; ends in a compact curled sleeping ball. Natural anatomical continuous transitions, real consecutive frames with meaningful visibly different key poses while preserving the identity, markings and scale. One pet centered in each equal cell with generous uniform padding. Ground line fixed per row; no shadows, text, labels, borders, objects or other animals. Same charming, crisp subtle pixelated art as reference.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "3f7e30348427b31d2c3ba563aad5d85b518187a135623fec4419a41c4f06c261",
+      "original": {
+        "path": "sources/generated/curl_up-right.png",
+        "sha256": "f7b59cb86dc1304ac03b602de073e3d92cd02c28f05070f9c691c2475928648f"
+      },
+      "cleanup": {
+        "method": "Per-cell alpha cleanup of horizontal guide at paw baseline. Preserve two band rows under body contact mask from start row minus two. Clear alpha below the preserved rows.",
+        "bandStartRows": [
+          420,
+          420,
+          420,
+          418,
+          418,
+          417
+        ],
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    "sleep-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserving pixelart animation sprite asset for the specific golden striped tabby cat with olive eyes in the reference turnaround. Return a transparent sprite sheet ONLY, every pose in identical RIGHT-facing side profile in every frame. Exactly 4 full-body sprites, 2 columns x 2 rows of equal cells, reading order left to right then down. Action sleep: all four are the cat curled in a compact ball with eyes closed, subtle visible breathing change; paws enclosed, nose against tail. Natural anatomical continuous transitions, real consecutive frames with meaningful visibly different key poses while preserving the identity, markings and scale. One pet centered in each equal cell with generous uniform padding. Ground line fixed per row; no shadows, text, labels, borders, objects or other animals. Same charming, crisp subtle pixelated art as reference.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "db3d0678bc9dfc2f38a8313032a353571b2d699a2ffdc95d5329cba053202d55",
+      "original": {
+        "path": "sources/generated/sleep-right.png",
+        "sha256": "62ff8000a9b5cefd695e35790dfb8461cf6cc10ba87e13654e57f76c14e8c3c0"
+      },
+      "cleanup": {
+        "method": "Per-cell alpha cleanup of horizontal guide at paw baseline. Preserve two band rows under body contact mask from start row minus two. Clear alpha below the preserved rows.",
+        "bandStartRows": [
+          432,
+          432,
+          432,
+          432
+        ],
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    "wake_up-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserving pixelart animation sprite asset for the specific golden striped tabby cat with olive eyes in the reference turnaround. Return a transparent sprite sheet ONLY, every pose in identical RIGHT-facing side profile in every frame. Exactly 8 full-body sprites, 4 columns x 2 rows of equal cells, reading order left to right then down. Action wake_up: starts as compact curled sleeping ball, eyes open, lifts head and uncurls, then rises to stand on all four legs; last frame standing. Natural anatomical continuous transitions, real consecutive frames with meaningful visibly different key poses while preserving the identity, markings and scale. One pet centered in each equal cell with generous uniform padding. Ground line fixed per row; no shadows, text, labels, borders, objects or other animals. Same charming, crisp subtle pixelated art as reference.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "33328087f8b899f0b5bda020098aa3822f03c356d576c5c98693610cccc673ba",
+      "original": {
+        "path": "sources/generated/wake_up-right.png",
+        "sha256": "0131ccb632f65210e1571c47af8c3ce8c98f548e89ccb70f5e9fc94239088c06"
+      },
+      "cleanup": {
+        "method": "Per-cell alpha cleanup of horizontal guide at paw baseline. Preserve two band rows under body contact mask from start row minus two. Clear alpha below the preserved rows.",
+        "bandStartRows": [
+          365,
+          365,
+          365,
+          365,
+          365,
+          365,
+          365,
+          365
+        ],
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    "walk-left": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific brown striped tabby cat, green eyes, light muzzle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly EIGHT frames in 4 evenly spaced columns × 2 rows. All 8 perfect left-facing side profile, performing consecutive distinct footfalls of a natural cat walk cycle: alternate near/far and left/right paws, every frame different. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "f2dcd006ffd307e1ead4a5cda04242afcafa01dda166f848c2ee2998c05c200b"
+    },
+    "walk-front": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific brown striped tabby cat, green eyes, light muzzle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly EIGHT frames in 4 evenly spaced columns × 2 rows. All 8 directly toward viewer; face, nose and chest visible at all times, performing consecutive distinct footfalls of a natural cat walk cycle: alternate near/far and left/right paws, every frame different. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "58f57d24b8ecb224fe4958a312dd31d569841290797250d587cc6e0ef657cf12"
+    },
+    "walk-back": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific brown striped tabby cat, green eyes, light muzzle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly EIGHT frames in 4 evenly spaced columns × 2 rows. All 8 straight away from viewer, rear and back of head visible in all eight frames; no muzzle visible, performing consecutive distinct footfalls of a natural cat walk cycle: alternate near/far and left/right paws, every frame different. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "984d16f70b30d0e70007dee0a2b820080decfb61a83bc06d85e702e0caebabc6"
+    },
+    "eat-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific brown striped tabby cat, green eyes, light muzzle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly FOUR frames in 2 evenly spaced columns × 2 rows. All 4 right-facing profile, animal standing with head lowered to floor in all frames and nibbling food with lowered muzzle and visibly chewing, slight head rise and return. Draw only the pet, do not draw any bowl, food, water or props. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "83e9cb0721549b75381f9e41f5f7729f5dcac15b838496b7017f3a8553fb3238"
+    },
+    "drink-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Generate an animation asset, NOT a copy of the four-view turnaround. Match reference identity and pixel art closely. This specific brown striped tabby cat, green eyes, light muzzle. Draw ONLY a clean transparent rectangular sprite sheet. Exactly FOUR frames in 2 evenly spaced columns × 2 rows. All 4 right-facing profile, animal standing with head lowered to floor in all frames and lapping with pink tongue advancing and retracting, muzzle low. Draw only the pet, do not draw any bowl, food, water or props. Orthographic pixelart game spirit, same framing/full body size per cell, paws grounded on common baseline, each pet centered in its own equal rectangular cell with generous empty borders, opaque body, complete ears tail paws. No text or lines or shadows, numbers, or cell borders.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "11f381f4ec18cf2508b3908686f01becc725fc876ddd896dc374bf69b2bfb0d4"
+    },
+    "wash_face-right": {
+      "source": "Codex built-in GPT Image",
+      "modelVersion": "Not exposed by the built-in tool",
+      "parameters": {
+        "transparent_background": true
+      },
+      "prompt": "Identity-preserving animation sprite sheet for the specific green-eyed brown tabby cat in the attached photo-based four-view art. All frames face RIGHT in side view, sit on haunches, raise the SAME front paw and stroke it up and over cheek, whiskers, ear, close eyes then draw paw back to muzzle and lower. One clear wash_face feline groom sequence, exactly EIGHT separate hand-drawn poses in 4 columns × 2 rows of equal rectangular cells. Full animal in all cells, consistent proportions/pixel style/scale, ample space, no object, no text or grid lines. Actual transparent background.",
+      "references": [
+        "views.png"
+      ],
+      "processingReference": "master.png",
+      "processedSourceSha256": "3b6316daf32363cb4cbfd6137e9488c029b6b4724fc5b6c6c29379ddc4a1d9be"
+    }
+  }
+}

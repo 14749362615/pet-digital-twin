@@ -1,0 +1,6 @@
+{
+  "generator": "Codex built-in GPT Image",
+  "prompt": "Use case: stylized-concept. A wide original panoramic 2D pixel-art landscape backdrop for a tranquil animal observation studio. Cozy small-scale countryside in late afternoon, muted sage and pine green wild meadow, meandering pale ochre footpath leading from wide open foreground to distant trees, cream clouds, layered forest ridges, sky with warm peach highlights, a wooden fence and quiet pond in the far right. Full-bleed edge to edge horizontal wide artwork, coherent crisp hand-placed block pixels, warm upper-left light, no animals, people, buildings in foreground, words, UI or borders. Foreground space for separate sprite layers.",
+  "output": "apps/web/meadow.webp",
+  "use": "Web studio and lighting reference; native Unity world uses independent environment layers"
+}

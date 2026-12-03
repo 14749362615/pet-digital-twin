@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "name": "庭院微光 / Orchard Light",
+  "frameSize": 128,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "subjectMaxWidth": 104,
+  "subjectMaxHeight": 98,
+  "headToBodyRange": [0.36, 0.48],
+  "stylePlate": "orchard-light-v1.png",
+  "stylePlateRole": {
+    "en": "The final style plate supplies daylight direction and pixel cluster treatment only. Keep the photographed animal's colors. Deliver isolated characters.",
+    "zh": "最后一张风格图仅供日光方向及像素色块参考。忠实保留照片中的毛色，单独绘制宠物。"
+  },
+  "directionalViews": ["front", "back", "left", "right"],
+  "prompt": {
+    "en": "Original pastoral pixel art. Build a rounded chibi silhouette in compact pixel clusters. Head occupies 36–48% of standing height; preserve individual build. Use a one-pixel dark local-color contour at logical resolution, short stepped edges, 3–5 shade clusters per material. Respect the pet's actual coat palette. Soft upper-left daylight, shadows down-right on the body. Orthographic, slightly elevated side view unless a different direction is specified. Keep paws, ear tips and tail fully inside each cell. No text, labels, floor, props, cast shadows or watercolor blurs.",
+    "zh": "原创田园像素画。用紧凑的像素色块塑造圆润的 Q 版轮廓。站姿头部约占全高的 36–48%，保留真实体型。以本色的深色描边勾勒约一逻辑像素的轮廓，每种材质使用 3–5 个明暗层次。保留真实毛色。光源来自左上方，身体右下方较暗。正交略俯视，按指定朝向绘制。绘制完整动物，耳尖、脚掌和尾尖完整落在各自格内。省略文字、标记、地面、投影和无关物体。"
+  }
+}

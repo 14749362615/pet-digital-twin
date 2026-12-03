@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "pets": {
+    "beagle": {
+      "accepted": [
+        "idle-right",
+        "walk-right",
+        "walk-left",
+        "run-right",
+        "jump-right",
+        "sit_down-right",
+        "lie_down-right",
+        "curl_up-right",
+        "sleep-right",
+        "wake_up-right",
+        "stretch-right",
+        "wag_tail-right",
+        "stand_up-right",
+        "walk-front",
+        "walk-back",
+        "drink-right",
+        "eat-right"
+      ],
+      "withheld": {},
+      "layouts": {}
+    },
+    "chelsea": {
+      "accepted": [
+        "idle-right",
+        "walk-right",
+        "sit_down-right",
+        "lick_paw-right",
+        "stand_up-right",
+        "lie_down-right",
+        "curl_up-right",
+        "sleep-right",
+        "wake_up-right",
+        "walk-left",
+        "walk-front",
+        "walk-back",
+        "eat-right",
+        "drink-right",
+        "wash_face-right"
+      ],
+      "withheld": {},
+      "layouts": {}
+    }
+  }
+}

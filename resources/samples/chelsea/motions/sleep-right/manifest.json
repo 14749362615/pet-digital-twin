@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "petId": "chelsea",
+  "species": "cat",
+  "actionId": "sleep",
+  "version": 1,
+  "direction": "right",
+  "styleVersion": "v1",
+  "actionVersion": "v2",
+  "frameCount": 4,
+  "columns": 2,
+  "rows": 2,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "pivotX": 0.5,
+  "pivotY": 0.125,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "durationsMs": [
+    350,
+    350,
+    350,
+    350
+  ],
+  "preview": "preview.gif",
+  "atlas": "atlas.png",
+  "frames": [
+    {
+      "index": 0,
+      "file": "frames/000.png",
+      "durationMs": 350,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        183,
+        152,
+        591,
+        434
+      ],
+      "x": 28,
+      "y": 63,
+      "width": 72,
+      "height": 49,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 1,
+      "file": "frames/001.png",
+      "durationMs": 350,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        144,
+        144,
+        558,
+        434
+      ],
+      "x": 27,
+      "y": 61,
+      "width": 73,
+      "height": 51,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 2,
+      "file": "frames/002.png",
+      "durationMs": 350,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        176,
+        153,
+        591,
+        434
+      ],
+      "x": 27,
+      "y": 63,
+      "width": 73,
+      "height": 49,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 3,
+      "file": "frames/003.png",
+      "durationMs": 350,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        151,
+        156,
+        562,
+        434
+      ],
+      "x": 28,
+      "y": 63,
+      "width": 72,
+      "height": 49,
+      "groundOffsetPx": 0
+    }
+  ],
+  "quality": "quality.json",
+  "sourceType": "png",
+  "originals": [
+    "raw-original.png"
+  ],
+  "atlasSha256": "e1a3ba3e71b480b38c8fa14692ec583764cb035b156fe0b4ad7b6b8340c31b2f",
+  "sha256": {
+    "atlas.png": "e1a3ba3e71b480b38c8fa14692ec583764cb035b156fe0b4ad7b6b8340c31b2f",
+    "frames/000.png": "cb99f6d19c4325f61e607c8b4c2b400c8d4062e598466a61d10d8a59dad3a022",
+    "frames/001.png": "02440a79a70902b344e1b8c14232d7d51ed0a2e64528e5508c58d6a368739c1a",
+    "frames/002.png": "9eb27f802e7a1143909bfed930aa2cc647c2b192e5506eec90815dc2d53cc080",
+    "frames/003.png": "4ef5dc760073dc5355d3e6bb6f87793f29694c2645e85d37553afd2d2d588868",
+    "preview.gif": "471e5346d9d3723c4f61631685e4ab793af0238a0c57f37fea883fb9fa06e9a0",
+    "quality.json": "e088539d2c5a038100c3fc90a9bb69145406b518b6455ae91b8c8640b76dee84",
+    "raw-original.png": "db3d0678bc9dfc2f38a8313032a353571b2d699a2ffdc95d5329cba053202d55"
+  },
+  "loopMode": "loop",
+  "loopCount": 0,
+  "startPose": "curled",
+  "endPose": "curled",
+  "distancePerCycle": 0,
+  "allowedNext": [
+    "sleep",
+    "wake_up"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "petId": "chelsea",
+  "species": "cat",
+  "actionId": "stand_up",
+  "version": 1,
+  "direction": "right",
+  "styleVersion": "v1",
+  "actionVersion": "v2",
+  "frameCount": 6,
+  "columns": 3,
+  "rows": 2,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "pivotX": 0.5,
+  "pivotY": 0.125,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "durationsMs": [
+    135,
+    135,
+    135,
+    135,
+    135,
+    135
+  ],
+  "preview": "preview.gif",
+  "atlas": "atlas.png",
+  "frames": [
+    {
+      "index": 0,
+      "file": "frames/000.png",
+      "durationMs": 135,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        110,
+        84,
+        420,
+        465
+      ],
+      "x": 24,
+      "y": 15,
+      "width": 79,
+      "height": 97,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 1,
+      "file": "frames/001.png",
+      "durationMs": 135,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        74,
+        84,
+        420,
+        463
+      ],
+      "x": 20,
+      "y": 15,
+      "width": 88,
+      "height": 97,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 2,
+      "file": "frames/002.png",
+      "durationMs": 135,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        62,
+        82,
+        422,
+        465
+      ],
+      "x": 18,
+      "y": 14,
+      "width": 92,
+      "height": 98,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 3,
+      "file": "frames/003.png",
+      "durationMs": 135,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        87,
+        80,
+        455,
+        464
+      ],
+      "x": 17,
+      "y": 14,
+      "width": 94,
+      "height": 98,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 4,
+      "file": "frames/004.png",
+      "durationMs": 135,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        68,
+        80,
+        455,
+        463
+      ],
+      "x": 14,
+      "y": 14,
+      "width": 99,
+      "height": 98,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 5,
+      "file": "frames/005.png",
+      "durationMs": 135,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        64,
+        80,
+        455,
+        463
+      ],
+      "x": 14,
+      "y": 14,
+      "width": 100,
+      "height": 98,
+      "groundOffsetPx": 0
+    }
+  ],
+  "quality": "quality.json",
+  "sourceType": "png",
+  "originals": [
+    "raw-original.png"
+  ],
+  "atlasSha256": "ba82428cfa0c25a2f3bd39d7680d7cf4256ed36328b94cc3d0d91c48ab20bcec",
+  "sha256": {
+    "atlas.png": "ba82428cfa0c25a2f3bd39d7680d7cf4256ed36328b94cc3d0d91c48ab20bcec",
+    "frames/000.png": "93cc3cdad531fe8284ce4171f6041efaca994a1b38c2115756e93c611a09cc01",
+    "frames/001.png": "38ce9bf95e3a69cc77639356a345dee6e07685586c6a51daede826a27eca96b2",
+    "frames/002.png": "5c922cb7e5c1c7c5f9ca276f6b3eda48a51566331448f1aa6712b0019eb67c40",
+    "frames/003.png": "bea46b9ad71565a0d15ee10f2862f77b3f50377f182ecb163b85c14536848725",
+    "frames/004.png": "aabd53147b64658f8e29ac3a41d933030ec7fa40bbe407cd46a0bbcb703faaaf",
+    "frames/005.png": "44dfba3c33605aadf0add681d420b193feb07fc17fd9a9922b56f9f2d7f0a669",
+    "preview.gif": "56508c1d200bbce52c081dd9b2d5290004162bfc272576d95e840a46595d728f",
+    "quality.json": "344c9d239d46d1bde0a4be6896fd58042732077cab2afdfda0fc7d629dbf6d18",
+    "raw-original.png": "b7016d0dcfe3bbd5603a296362d5be0b2f73f740ea2a3495f115be2ed93b2bce"
+  },
+  "loopMode": "transition",
+  "loopCount": 1,
+  "startPose": "sitting",
+  "endPose": "standing",
+  "distancePerCycle": 0,
+  "allowedNext": [
+    "idle",
+    "walk",
+    "run",
+    "jump",
+    "sit_down",
+    "scratch",
+    "stretch",
+    "turn",
+    "yawn",
+    "look_around",
+    "arch_back",
+    "tail_sway",
+    "knead",
+    "alert",
+    "tail_up",
+    "eat",
+    "drink"
+  ]
+}

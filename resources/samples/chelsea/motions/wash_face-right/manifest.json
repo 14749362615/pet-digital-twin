@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "petId": "chelsea",
+  "species": "cat",
+  "actionId": "wash_face",
+  "version": 1,
+  "direction": "right",
+  "styleVersion": "v1",
+  "actionVersion": "v2",
+  "frameCount": 8,
+  "columns": 4,
+  "rows": 2,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "pivotX": 0.5,
+  "pivotY": 0.125,
+  "groundLine": 112,
+  "pixelsPerUnit": 128,
+  "durationsMs": [
+    135,
+    135,
+    135,
+    135,
+    135,
+    135,
+    135,
+    135
+  ],
+  "preview": "preview.gif",
+  "atlas": "atlas.png",
+  "frames": [
+    {
+      "index": 0,
+      "file": "frames/000.png",
+      "durationMs": 135,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        82,
+        24,
+        385,
+        405
+      ],
+      "x": 25,
+      "y": 14,
+      "width": 78,
+      "height": 98,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 1,
+      "file": "frames/001.png",
+      "durationMs": 135,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        82,
+        25,
+        385,
+        406
+      ],
+      "x": 25,
+      "y": 14,
+      "width": 78,
+      "height": 98,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 2,
+      "file": "frames/002.png",
+      "durationMs": 135,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        82,
+        25,
+        385,
+        405
+      ],
+      "x": 25,
+      "y": 14,
+      "width": 78,
+      "height": 98,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 3,
+      "file": "frames/003.png",
+      "durationMs": 135,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "sourceBox": [
+        83,
+        25,
+        386,
+        406
+      ],
+      "x": 25,
+      "y": 14,
+      "width": 78,
+      "height": 98,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 4,
+      "file": "frames/004.png",
+      "durationMs": 135,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        82,
+        29,
+        385,
+        405
+      ],
+      "x": 25,
+      "y": 15,
+      "width": 78,
+      "height": 97,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 5,
+      "file": "frames/005.png",
+      "durationMs": 135,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        82,
+        28,
+        382,
+        406
+      ],
+      "x": 25,
+      "y": 15,
+      "width": 77,
+      "height": 97,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 6,
+      "file": "frames/006.png",
+      "durationMs": 135,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        82,
+        28,
+        385,
+        405
+      ],
+      "x": 25,
+      "y": 15,
+      "width": 78,
+      "height": 97,
+      "groundOffsetPx": 0
+    },
+    {
+      "index": 7,
+      "file": "frames/007.png",
+      "durationMs": 135,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "sourceBox": [
+        83,
+        27,
+        386,
+        405
+      ],
+      "x": 25,
+      "y": 15,
+      "width": 78,
+      "height": 97,
+      "groundOffsetPx": 0
+    }
+  ],
+  "quality": "quality.json",
+  "sourceType": "png",
+  "originals": [
+    "raw-original.png"
+  ],
+  "atlasSha256": "853944de4b010c7db4aa6e042c5bf7bd2640547ebf74bb504e92f42f28297f5a",
+  "sha256": {
+    "atlas.png": "853944de4b010c7db4aa6e042c5bf7bd2640547ebf74bb504e92f42f28297f5a",
+    "frames/000.png": "ef620c7a723217bb2856c1b3ec40f174afe7835d619b70d53f6e915bd4a62c49",
+    "frames/001.png": "dd86b3f945a0b340342b3b0c57ddf7afabad55f000d2783087f62f5f8eaad9e6",
+    "frames/002.png": "257d0fb822d75f3ef2ec64b40017dadfff6250ea97f38f55b1942b9508bbc8d3",
+    "frames/003.png": "4ac313543182a3e5b3c24a8398f3074458b5d0eb4285c336d7de2e0586964867",
+    "frames/004.png": "937783af45fd2879e5a7a2d95d7fca5f43e08155e27be7418fcc3565ce19bd4f",
+    "frames/005.png": "3603b8607fa31699b8e5ade0d607c551d0205f3d55c79f32565e52c8abdcdddc",
+    "frames/006.png": "37e82c3edc60d04ddbbaf304f919c51410139bcb4d6149d8d016d9016da0b966",
+    "frames/007.png": "2f0045333145e2e751355b7aeb0865eda8cd7f75c184bf639bb3323c01fa2055",
+    "preview.gif": "f9f6ce06144ca954d814c16e269d076e1a60f9f19ab6e0a1df542a1ef72dac81",
+    "quality.json": "49bb2e0e81c5b8007ab0220fa6788297383f722914f726036cc6a7deb17bee53",
+    "raw-original.png": "3b6316daf32363cb4cbfd6137e9488c029b6b4724fc5b6c6c29379ddc4a1d9be"
+  },
+  "loopMode": "once",
+  "loopCount": 1,
+  "startPose": "sitting",
+  "endPose": "sitting",
+  "distancePerCycle": 0,
+  "allowedNext": [
+    "sitting",
+    "stand_up",
+    "lie_down",
+    "lick_paw",
+    "wash_face",
+    "groom"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "chelsea": {
+    "name": "Chelsea",
+    "name_zh": "切尔西",
+    "species": "cat",
+    "photo": "photo.png",
+    "photo_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+  },
+  "beagle": {
+    "name": "Beagle",
+    "name_zh": "比格犬",
+    "species": "dog",
+    "photo": "photo.jpg",
+    "photo_sha256": "d93ccccdc56a9df6bedbb7d4ce59b2ce1ca436d3543358e6c259c0d25dc668d6"
+  }
+}

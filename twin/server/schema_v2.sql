@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS request_keys (
+ user_id TEXT NOT NULL REFERENCES users ON DELETE CASCADE,
+ key TEXT NOT NULL,
+ job_id TEXT NOT NULL REFERENCES jobs ON DELETE CASCADE,
+ parameters TEXT NOT NULL,
+ PRIMARY KEY(user_id,key)
+);
+CREATE TABLE IF NOT EXISTS cleanup_queue (
+ pet_id TEXT NOT NULL, photo_id TEXT NOT NULL DEFAULT '',
+ requested INTEGER NOT NULL, PRIMARY KEY(pet_id,photo_id)
+);
