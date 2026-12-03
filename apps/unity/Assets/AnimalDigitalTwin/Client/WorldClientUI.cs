@@ -30,7 +30,7 @@ namespace AnimalTwin
             get
             {
                 float width = Mathf.Min(288, Screen.width - 24);
-                return new Rect(Screen.width - 16 - width, ClockRect.yMax + 8, width, 86);
+                return new Rect(Screen.width - 16 - width, ClockRect.yMax + 8, width, 90);
             }
         }
         Rect MoreRect => new Rect(Screen.width - Mathf.Min(435, Screen.width - 20) - 10, 10,
@@ -199,12 +199,22 @@ namespace AnimalTwin
             Box(new Rect(left, trackY - 2, right - left, 4), Line, 2);
             Box(new Rect(left, trackY - 2, knob - left, 4), Leaf, 2);
             Surface(new Rect(knob - 8, trackY - 8, 16, 16), scaleDrag == id ? Sage : White, Leaf, 8);
-            GUI.Label(new Rect(left - 8, r.y + 58, 39, 22), min.ToString("0.00", CultureInfo.InvariantCulture), miniText);
-            GUI.Label(new Rect(right - 31, r.y + 58, 39, 22), max.ToString("0.00", CultureInfo.InvariantCulture), miniText);
-            var reset = new Rect(r.center.x - 40, r.y + 58, 80, 23);
-            Surface(reset, reset.Contains(e.mousePosition) ? Sage : White, Line, 5);
-            GUI.Label(reset, "恢复默认", miniText);
-            if (Hit(reset)) ResetPetScale(actor);
+            float rowY = r.y + 58;
+            GUI.Label(new Rect(r.x + 4, rowY, 39, 26), min.ToString("0.00", CultureInfo.InvariantCulture), miniText);
+            GUI.Label(new Rect(r.xMax - 43, rowY, 39, 26), max.ToString("0.00", CultureInfo.InvariantCulture), miniText);
+            float middleWidth = Mathf.Min(76, (r.width - 92) * .39f);
+            var reset = new Rect(r.center.x - middleWidth / 2, rowY, middleWidth, 26);
+            var minus = Rect.MinMaxRect(r.x + 45, rowY, reset.xMin - 5, rowY + 26);
+            var plus = Rect.MinMaxRect(reset.xMax + 5, rowY, r.xMax - 45, rowY + 26);
+            int ticks = Mathf.RoundToInt(value * 100);
+            bool enabled = GUI.enabled;
+            GUI.enabled = enabled && ticks > Mathf.RoundToInt(min * 100);
+            if (ActionButton(minus, "−0.01")) SetPetScale(actor, (ticks - 1) / 100f);
+            GUI.enabled = enabled;
+            if (ActionButton(reset, "恢复默认")) ResetPetScale(actor);
+            GUI.enabled = enabled && ticks < Mathf.RoundToInt(max * 100);
+            if (ActionButton(plus, "+0.01")) SetPetScale(actor, (ticks + 1) / 100f);
+            GUI.enabled = enabled;
         }
 
         void DrawDock()

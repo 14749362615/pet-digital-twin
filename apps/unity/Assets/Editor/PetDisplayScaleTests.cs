@@ -67,14 +67,15 @@ namespace AnimalTwin.Editor
                 body.sprite = frame;
                 string before = JsonUtility.ToJson(actor.Routine);
                 Vector2 feet = actor.ObservationPosition;
-                foreach (float absolute in new[] { .5f, 2.25f, 3f, dogScale })
+                Check(PetPlayer.MaxDisplayScale == 10f, "应允许把单只宠物的显示倍率设为十倍。");
+                foreach (float absolute in new[] { .5f, 2.25f, 3f, 7.35f, 10f, dogScale })
                 {
                     actor.SetDisplayScale(absolute);
                     Check(body.sprite == frame && Mathf.Approximately(body.bounds.size.x, absolute) &&
                         Mathf.Approximately(body.bounds.size.y, absolute) && actor.ObservationPosition == feet &&
                         JsonUtility.ToJson(actor.Routine) == before, "即时调整须保持同一帧、落脚点和原睡眠进度。");
                 }
-                actor.SetDisplayScale(9);
+                actor.SetDisplayScale(PetPlayer.MaxDisplayScale + 1);
                 actor.SetDisplayScale(float.NaN); actor.SetDisplayScale(float.NegativeInfinity);
                 Check(actor.ObservationScale == PetPlayer.MaxDisplayScale, "非有限数值不能改变已设置的体型。");
                 actor.SetDisplayScale(-1);
@@ -87,14 +88,18 @@ namespace AnimalTwin.Editor
                 var humanBounds = person.bounds;
                 var crossingFeet = actor.ObservationPosition;
                 Check(crossing != body && crossing.sprite == frame && person.enabled, "归家途中应显示宠物替身与家人。");
-                actor.SetDisplayScale(3);
-                Check(Mathf.Approximately(crossing.bounds.size.x, 3) &&
+                var rootPosition = actor.transform.position;
+                string crossingState = JsonUtility.ToJson(actor.Routine);
+                actor.SetDisplayScale(10);
+                Check(Mathf.Approximately(crossing.bounds.size.x, 10) && crossing.sprite == frame &&
                     Vector2.Distance(actor.ObservationPosition, crossingFeet) < .0001f &&
+                    actor.transform.position == rootPosition && JsonUtility.ToJson(actor.Routine) == crossingState &&
                     Vector3.Distance(person.bounds.center, humanBounds.center) < .0001f &&
                     Vector3.Distance(person.bounds.size, humanBounds.size) < .0001f,
                     "调整途中犬的体型不能移动玄关通行路径或缩放家人。");
                 obj.SendMessage("ResetPresentation");
-                Check(actor.VisibleSprite == body && Mathf.Approximately(body.bounds.size.x, 3),
+                Check(actor.VisibleSprite == body && Mathf.Approximately(body.bounds.size.x, 10) &&
+                    clip.distancePerCycle == .75f && clip.durationsMs[0] == 110,
                     "结束出入门表现时，宠物应保持选定的体型。");
             }
             finally { UnityEngine.Object.DestroyImmediate(obj); UnityEngine.Object.DestroyImmediate(frame); }

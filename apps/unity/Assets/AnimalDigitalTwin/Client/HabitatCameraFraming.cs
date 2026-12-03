@@ -123,8 +123,13 @@ namespace AnimalTwin
                     min = lo; max = hi; included.Add(other.Id);
                 }
             }
-            float size = Mathf.Min(overview, Mathf.Max(close, RequiredSize(min, max, aspect)));
+            float size = Mathf.Max(close, RequiredSize(min, max, aspect));
             var center = ClampCenter((min + max) * .5f + Vector2.up * ((HeadSpace - FloorSpace) * .5f), map, size, aspect);
+            // Feet stay on the walkable map, but an enlarged body can extend past the
+            // scenery. Move only as far past the usual pan limit as visibility requires.
+            float halfWidth = size * aspect;
+            center.x = Mathf.Clamp(center.x, max.x + SideSpace - halfWidth, min.x - SideSpace + halfWidth);
+            center.y = Mathf.Clamp(center.y, max.y + HeadSpace - size, min.y - FloorSpace + size);
             var swap = previous; previous = included; included = swap;
             return new HabitatShot(center, size, subject.Away ? 0 : previous.Count, subject.Id);
         }

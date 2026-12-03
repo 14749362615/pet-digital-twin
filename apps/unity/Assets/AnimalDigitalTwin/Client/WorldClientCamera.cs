@@ -12,9 +12,18 @@ namespace AnimalTwin
         sealed class BodyInCamera
         {
             readonly Rect unitFootprint;
-            public BodyInCamera(PetBehaviour actor) =>
+            float measuredScale;
+            public BodyInCamera(PetBehaviour actor)
+            {
                 unitFootprint = HabitatCameraFraming.StableFootprint(actor.Player.Library, 1);
-            public Rect AtScale(float scale) => new Rect(unitFootprint.position * scale, unitFootprint.size * scale);
+                measuredScale = actor.ObservationScale;
+            }
+            public Rect AtScale(float scale, out bool grew)
+            {
+                grew = scale > measuredScale;
+                measuredScale = scale;
+                return new Rect(unitFootprint.position * scale, unitFootprint.size * scale);
+            }
         }
         readonly ConditionalWeakTable<PetBehaviour, BodyInCamera> cameraBodies =
             new ConditionalWeakTable<PetBehaviour, BodyInCamera>();
@@ -73,6 +82,7 @@ namespace AnimalTwin
             float overview = HabitatCameraFraming.OverviewSize(map, aspect);
             Vector2 center = viewer.transform.position;
             float size = viewer.orthographicSize;
+            bool wasFollowing = CameraAnchorId != null;
             CameraAnchorId = null; FramedPetCount = 0;
             if (cameraMode == CameraMode.Pets)
             {
@@ -86,7 +96,10 @@ namespace AnimalTwin
                         body = new BodyInCamera(actor);
                         cameraBodies.Add(actor, body);
                     }
-                    cameraTargets.Add(new PetCameraTarget(item.Key, actor.ObservationPosition, body.AtScale(actor.ObservationScale), actor.AwayFromHabitat));
+                    var footprint = body.AtScale(actor.ObservationScale, out bool grew);
+                    // Keep an instant increase made by the slider visible in the same camera update.
+                    snap |= wasFollowing && grew && item.Key == selected;
+                    cameraTargets.Add(new PetCameraTarget(item.Key, actor.ObservationPosition, footprint, actor.AwayFromHabitat));
                 }
                 var shot = framing.Frame(cameraTargets, selected, Time.unscaledTime < focusUntil, viewport.size, map);
                 center = shot.Center; size = shot.HalfHeight;
@@ -98,7 +111,8 @@ namespace AnimalTwin
             float blend = snap ? 1 : 1 - Mathf.Exp(-6f * Time.unscaledDeltaTime);
             size = Mathf.Lerp(viewer.orthographicSize, size, blend);
             center = Vector2.Lerp(viewer.transform.position, center, blend);
-            center = HabitatCameraFraming.ClampCenter(center, map, size, aspect);
+            if (cameraMode != CameraMode.Pets)
+                center = HabitatCameraFraming.ClampCenter(center, map, size, aspect);
             viewer.orthographicSize = size;
             viewer.transform.position = new Vector3(center.x, center.y, -10);
         }

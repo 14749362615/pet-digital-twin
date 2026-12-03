@@ -11,7 +11,7 @@ namespace AnimalTwin
         sealed class Intent { public ClipDefinition Clip; public int Priority; }
         readonly List<Intent> intents = new List<Intent>();
         readonly Queue<ClipDefinition> route = new Queue<ClipDefinition>();
-        public const float MinDisplayScale = .5f, MaxDisplayScale = 3f;
+        public const float MinDisplayScale = .5f, MaxDisplayScale = 10f;
         public List<ClipDefinition> Library { get; private set; }
         // Fixed density used by every sprite in this player's atlas cache.
         public float DisplayScale { get; private set; } = 1;

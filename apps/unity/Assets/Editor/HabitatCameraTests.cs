@@ -88,6 +88,16 @@ namespace AnimalTwin.Editor
                 Check(framing.Frame(atHome, "cat", false, screen, map).Count == 1,
                     "猫砂盆与玄关相距较远，应自动切为单只近景。");
             }
+            var giantDog = HabitatCameraFraming.StableFootprint(new[] { dogClip }, 10);
+            foreach (var screen in new[] { new Vector2(1080, 632), viewport, new Vector2(640, 800) })
+            foreach (var feet in new[] { new Vector2(-8.75f, -.75f), new Vector2(11.25f, 5.75f), new Vector2(-11.25f, -5.75f) })
+            {
+                framing.Reset();
+                var edgePet = new PetCameraTarget("dog", feet, giantDog);
+                var close = framing.Frame(new[] { edgePet }, "dog", false, screen, map);
+                Check(close.Count == 1 && close.Anchor == "dog", "边缘的十倍犬应保持为观察主体。");
+                CheckRoom(close, screen, edgePet);
+            }
         }
     }
 }
