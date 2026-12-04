@@ -311,6 +311,9 @@ def process(job, work, provider):
 def publish(job, result, output, quality, provenance):
     destination = None
     files = record_files(output) if output else []
+    start_pose = None
+    if output and job["kind"] == "animation":
+        start_pose = json.loads((output / "manifest.json").read_bytes())["startPose"]
     try:
         with connection(True) as db:
             row = db.execute(
@@ -326,7 +329,8 @@ def publish(job, result, output, quality, provenance):
                 destination.parent.mkdir(exist_ok=True)
                 output.rename(destination)
                 db.execute(
-                    "INSERT INTO assets VALUES(?,?,?,?,?,?,?,'review',0,?,?,?,?)",
+                    "INSERT INTO assets(id,pet_id,job_id,kind,action,direction,version,status,active,files,quality,provenance,created_at,start_pose) "
+                    "VALUES(?,?,?,?,?,?,?,'review',0,?,?,?,?,?)",
                     (
                         key,
                         job["pet_id"],
@@ -339,6 +343,7 @@ def publish(job, result, output, quality, provenance):
                         dump(quality),
                         dump(provenance),
                         now(),
+                        start_pose,
                     ),
                 )
                 result = {"asset_id": key}

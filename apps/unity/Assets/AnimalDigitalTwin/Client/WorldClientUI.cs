@@ -23,7 +23,7 @@ namespace AnimalTwin
         Rect CameraViewportPixels => signedIn
             ? new Rect(0, FooterHeight, Screen.width, Mathf.Max(1, Screen.height - FooterHeight))
             : new Rect(0, 0, Screen.width, Screen.height);
-        bool HudIsModal => !signedIn || showMore || worldConflict;
+        bool HudIsModal => !signedIn || showMore || showPetForm || worldConflict;
         Rect ClockRect => new Rect(Screen.width - 171, 14, 155, 42);
         Rect ScalePanel
         {
@@ -88,8 +88,8 @@ namespace AnimalTwin
             Color fill = primary ? Leaf : over ? Sage : White;
             if (!GUI.enabled) fill = new Color32(228, 226, 215, 255);
             Surface(r, fill, primary ? Leaf : Line, 7);
-            var fg = primary ? White : Ink;
-            GUIStyle style = primary ? primaryText : centerText;
+            var fg = primary && GUI.enabled ? White : Ink;
+            GUIStyle style = primary && GUI.enabled ? primaryText : centerText;
             if (icon.HasValue)
             {
                 float textWidth = string.IsNullOrEmpty(caption) ? 0 : style.CalcSize(new GUIContent(caption)).x;
@@ -121,9 +121,9 @@ namespace AnimalTwin
             }
             if (!portraits) portraits = gameObject.AddComponent<HabitatPortraits>();
             portraits.Bind(api, generation);
-            if (showMore && !worldConflict && Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
+            if (showMore && !showPetForm && !worldConflict && Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
             { showMore = false; Event.current.Use(); }
-            bool modal = showMore || worldConflict;
+            bool modal = showPetForm || showMore || worldConflict;
             GUI.enabled = !modal && !busy;
             DrawDock();
             if (!modal) DrawScalePanel();
@@ -132,6 +132,7 @@ namespace AnimalTwin
             DrawClock();
             if (!modal) DrawNotice();
             if (worldConflict) DrawConflict();
+            else if (showPetForm) DrawPetPhotoForm();
             else if (showMore) DrawMore();
         }
 
@@ -224,17 +225,22 @@ namespace AnimalTwin
             Box(new Rect(0, top, w, 1), new Color32(127, 127, 104, 255));
             bool narrow = NarrowHud;
             float pad = narrow ? 8 : Mathf.Clamp(w * .016f, 12, 28);
-            float navWidth = narrow ? Mathf.Min(w - pad * 2, 296) : 292;
+            float navWidth = Mathf.Min(w - pad * 2, narrow ? 366 : 392);
             float navX = w - pad - navWidth;
             float navY = narrow ? top + 72 : top + 24;
             float navHeight = narrow ? 36 : 40;
-            float btnWidth = (navWidth - 76 - 12) / 2;
-            if (ActionButton(new Rect(navX, navY, btnWidth, navHeight), "查看全屋", CameraIsOverview, Mark.Overview)) ShowWholeHabitat();
+            float btnWidth = (navWidth - 18) * .267f;
+            if (ActionButton(new Rect(navX, navY, btnWidth, navHeight), "添加宠物", true))
+            { OpenAddPetDialog(); GUIUtility.ExitGUI(); }
+            navX += btnWidth + 6;
+            if (ActionButton(new Rect(navX, navY, btnWidth, navHeight), "查看全屋", CameraIsOverview,
+                btnWidth >= 86 ? (Mark?)Mark.Overview : null)) ShowWholeHabitat();
             bool available = GUI.enabled;
             GUI.enabled = available && residents.Count > 0;
-            if (ActionButton(new Rect(navX + btnWidth + 6, navY, btnWidth, navHeight), "回到宠物", false, Mark.Return)) ReturnToPets();
+            if (ActionButton(new Rect(navX + btnWidth + 6, navY, btnWidth, navHeight), "回到宠物", false,
+                btnWidth >= 86 ? (Mark?)Mark.Return : null)) ReturnToPets();
             GUI.enabled = available;
-            if (ActionButton(new Rect(navX + 2 * btnWidth + 12, navY, 76, navHeight), "更多", false, Mark.More))
+            if (ActionButton(new Rect(navX + 2 * btnWidth + 12, navY, navWidth - 3 * btnWidth - 18, navHeight), "更多", false, Mark.More))
             { OpenMore(); }
             float left = pad;
             if (w >= 890)
@@ -245,7 +251,7 @@ namespace AnimalTwin
                 Box(new Rect(left + 138, top + 19, 1, 50), Line);
                 left += 156;
             }
-            float right = narrow ? w - pad : navX - 14;
+            float right = narrow ? w - pad : w - pad - navWidth - 14;
             DrawPetStrip(new Rect(left, narrow ? top + 8 : top + 13, Mathf.Max(1, right - left), narrow ? 56 : 62));
         }
 
@@ -253,7 +259,7 @@ namespace AnimalTwin
         {
             if (pets.Length == 0)
             {
-                GUI.Label(r, "尚无宠物 · 可在工作室创建档案", readingText);
+                GUI.Label(r, "上传照片，添加你的第一只宠物。", readingText);
                 return;
             }
             int count = Mathf.Max(1, Mathf.FloorToInt((r.width + 8) / 163));
@@ -296,15 +302,18 @@ namespace AnimalTwin
             DrawPortrait(thumb, pet, actor);
             float x = thumb.xMax + 10, width = Mathf.Max(0, r.xMax - x - 7);
             GUI.Label(new Rect(x, r.center.y - 24, width, 26), pet.DisplayName, itemName);
-            GUI.Label(new Rect(x, r.center.y + 2, width, 21), ActivityOf(pet.id, actor), secondaryText);
+            GUI.Label(new Rect(x, r.center.y + 2, width, 21), ActivityOf(pet, actor), secondaryText);
             if (Hit(r))
             {
                 FocusPet(pet.id);
                 if (!actor) { settingsTab = false; OpenMore(); }
             }
         }
-        string ActivityOf(string id, PetBehaviour actor) => actor ? actor.ActivityText :
-            problems.ContainsKey(id) ? "载入失败" : placements.ContainsKey(id) ? "正在载入" : "尚未入住";
+        string ActivityOf(PetInfo pet, PetBehaviour actor) => actor ? actor.ActivityText :
+            pet.habitat_status == "needs_photo" ? "待上传照片" : pet.habitat_status == "needs_standing_clip" ? "待建模" :
+            pet.habitat_status == "refresh_needed" ? "待刷新" :
+            problems.ContainsKey(pet.id) ? "载入失败" : placements.ContainsKey(pet.id) ? "正在载入" :
+            pet.habitat_status == "ready" ? "可入住" : "尚未入住";
         void DrawPortrait(Rect r, PetInfo pet, PetBehaviour actor)
         {
             var mat = pet.species == "cat" ? new Color32(232, 211, 180, 255) : new Color32(213, 223, 194, 255);
@@ -398,7 +407,7 @@ namespace AnimalTwin
             var pet = Array.Find(pets, p => p.id == selected);
             if (pet == null)
             {
-                Read("请先在工作室创建宠物档案并发布动作，再刷新宠物列表。");
+                if (RowButton("添加宠物", true)) { OpenAddPetDialog(); GUIUtility.ExitGUI(); }
                 if (RowButton("刷新宠物列表")) Run(Refresh);
                 return;
             }
@@ -406,14 +415,23 @@ namespace AnimalTwin
             var header = GUILayoutUtility.GetRect(100, 59, GUILayout.ExpandWidth(true));
             DrawPortrait(new Rect(header.x + 1, header.y + 7, 44, 44), pet, actor);
             GUI.Label(new Rect(header.x + 56, header.y, header.width - 56, 34), pet.DisplayName, itemName);
-            GUI.Label(new Rect(header.x + 56, header.y + 32, header.width - 56, 22), ActivityOf(pet.id, actor), secondaryText);
+            GUI.Label(new Rect(header.x + 56, header.y + 32, header.width - 56, 22), ActivityOf(pet, actor), secondaryText);
             if (problems.TryGetValue(pet.id, out var issue)) Read(issue);
             var portraitIssue = portraits.Error(pet.id);
-            if (!string.IsNullOrEmpty(portraitIssue)) Read("头像暂不可用。" + portraitIssue);
+            if (!string.IsNullOrEmpty(portraitIssue) && pet.habitat_status != "needs_photo") Read("头像暂不可用。" + portraitIssue);
+            if (RowButton("补充照片")) { OpenAddPetDialog(pet); GUIUtility.ExitGUI(); }
             if (!actor)
             {
                 GUILayout.Space(8);
-                if (RowButton(placements.ContainsKey(selected) ? "重新加载宠物" : "加入栖息地", true)) Run(Place);
+                if (pet.habitat_status == "needs_photo") Read("上传一张宠物照片，开始建立它的数字形象。");
+                else if (pet.habitat_status == "refresh_needed")
+                { if (RowButton("刷新宠物状态")) Run(Refresh); }
+                else if (pet.habitat_status == "needs_standing_clip")
+                {
+                    Read("在工作室确认形象并发布站姿动作后，就可以让它入住。");
+                    if (RowButton("打开建模工作室", true)) OpenModelingStudio(pet.id);
+                }
+                else if (RowButton(placements.ContainsKey(selected) ? "重新加载宠物" : "加入栖息地", true)) Run(Place);
             }
             else
             {
@@ -484,6 +502,8 @@ namespace AnimalTwin
             GUILayout.Space(4); password = Field("密码", password, true, 256);
             GUILayout.Space(15);
             if (RowButton(busy ? "正在连接…" : "进入栖息地", true)) Run(() => Connect(address, email, password));
+            GUILayout.Space(5);
+            if (RowButton("在工作室注册账户")) OpenStudioRegistration();
             GUI.enabled = true;
             if (!string.IsNullOrEmpty(status)) { GUILayout.Space(8); Read(status); }
             GUILayout.EndScrollView();

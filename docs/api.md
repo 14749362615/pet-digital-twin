@@ -9,6 +9,7 @@
 | 注册、登录、注销 | POST `/auth/register`、`/auth/login`、`/auth/logout` |
 | 读写账户，修改密码 | GET/PATCH `/me`，POST `/me/password` |
 | 新建、列表、编辑与清理宠物 | POST/GET `/pets`，GET/PATCH/DELETE `/pets/{id}` |
+| 用首张照片建立宠物档案 | multipart POST `/pets/with-photo`，含 `name`、`species`、`file`、`request_id`。在同一账户下重试同一次提交可沿用请求号。 |
 | 上传真实照片，查看检查结果 | multipart POST 或 GET `/pets/{id}/photos` |
 | 客户端宠物头像 | GET `/pets/{id}/portrait`。返回该宠物第一张照片的 192×192 JPEG，按照片方向裁切，仅所属账户可读。暂无照片时返回 404。 |
 | 读取或纠正身份档案 | GET/PATCH `/pets/{id}/profile` |
@@ -20,6 +21,10 @@
 | 客户端动态加载 | GET `/pets/{id}/manifest`，按其中 URL 读取单个动作清单和图集 |
 | 世界状态 | GET/PUT `/world`；编辑者保存前以 If-Match 传入上次读取的 ETag，412 表示需要刷新 |
 | 服务状态 | GET `/health` |
+
+宠物列表、单个档案和建档响应中的 `habitat_status` 表示当前能否入住。已审核并生效的动画只要有一个从站姿开始，就返回 `ready`。其余宠物按照片情况分为 `needs_photo`（需要首张照片）和 `needs_standing_clip`（已有照片，仍需生成并发布从站姿开始的动作）。
+
+首次照片建档使用 32 个十六进制字符的 `request_id`。同一账户携带相同请求号、名字、物种和照片重试，会取得同一宠物档案。复用请求号提交不同内容会收到 409。补传照片时，同一宠物下相同文件会返回已有记录。照片列表按上传顺序排列，客户端头像采用最先入档且仍保留的照片。
 
 ## 示例
 

@@ -1,9 +1,11 @@
+import errno
 import hashlib
 import io
 import json
-from typing import Any, Literal
+from contextlib import ExitStack
+from typing import Any, Literal, NamedTuple
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from PIL import Image, ImageFilter, ImageOps, ImageStat, UnidentifiedImageError
 from pydantic import Field
@@ -15,6 +17,7 @@ from .store import (
     audit,
     base,
     connection,
+    digest,
     dump,
     now,
     pet_for,
@@ -103,35 +106,76 @@ def inspect_photo(data):
     }
 
 
+PET_VIEW = """
+    SELECT p.*, CASE
+        WHEN EXISTS (SELECT 1 FROM assets a INDEXED BY ready_standing_pets WHERE a.pet_id=p.id AND a.active=1
+            AND a.status='approved' AND a.kind='animation' AND a.start_pose='standing') THEN 'ready'
+        WHEN EXISTS (SELECT 1 FROM photos ph WHERE ph.pet_id=p.id) THEN 'needs_standing_clip'
+        ELSE 'needs_photo' END AS habitat_status
+    FROM pets p
+"""
+
+
+def public_pet(db, user, pet_id):
+    row = require(db.execute(
+        PET_VIEW + " WHERE p.user_id=? AND p.id=?", (user, pet_id)
+    ).fetchone())
+    return {**dict(row), **sample_label(db, row)}
+
+
+def insert_pet(db, user, name, species):
+    key = uid()
+    db.execute("INSERT INTO pets VALUES(?,?,?,?,?,?)", (key, user, name.strip(), species, now(), now()))
+    db.execute("INSERT INTO profiles(pet_id,updated_at) VALUES(?,?)", (key, now()))
+    audit(db, user, "pet.create", key)
+    return key
+
+
 @router.get("/pets")
 def pets(user: User):
     with connection() as db:
-        return [
-            {**dict(row), **sample_label(db, row)}
-            for row in db.execute(
-                "SELECT * FROM pets WHERE user_id=? ORDER BY created_at,id", (user,)
-            )
-        ]
+        rows = db.execute(PET_VIEW + " WHERE p.user_id=? ORDER BY p.created_at,p.id", (user,))
+        return [{**dict(row), **sample_label(db, row)} for row in rows]
 
 
 @router.post("/pets", status_code=201)
 def create_pet(data: NewPet, user: User):
     with connection(True) as db:
-        key = uid()
-        db.execute(
-            "INSERT INTO pets VALUES(?,?,?,?,?,?)",
-            (key, user, data.name.strip(), data.species, now(), now()),
-        )
-        db.execute("INSERT INTO profiles(pet_id,updated_at) VALUES(?,?)", (key, now()))
-        audit(db, user, "pet.create", key)
-        return dict(pet_for(db, user, key))
+        return public_pet(db, user, insert_pet(db, user, data.name, data.species))
+
+
+@router.post("/pets/with-photo", status_code=201)
+def create_with_photo(
+    user: User,
+    name: str = Form(..., min_length=1, max_length=80, pattern=r"\S"),
+    species: Literal["cat", "dog"] = Form(...),
+    request_id: str = Form(..., min_length=32, max_length=32, pattern=r"^[0-9a-fA-F]{32}$"),
+    file: UploadFile = File(...),
+):
+    photo = read_photo(user, file)
+    fingerprint = digest([name.strip(), species, photo.sha])
+    with ExitStack() as rollback_files:
+        with connection(True) as db:
+            previous = db.execute(
+                "SELECT pet_id,fingerprint FROM pet_photo_creations WHERE user_id=? AND request_id=?",
+                (user, request_id.lower()),
+            ).fetchone()
+            if previous:
+                if previous["fingerprint"] != fingerprint:
+                    raise HTTPException(409, "Request ID already used for different pet details")
+                return public_pet(db, user, previous["pet_id"])
+            key = insert_pet(db, user, name, species)
+            insert_photo(db, user, key, photo, rollback_files)
+            db.execute("INSERT INTO pet_photo_creations VALUES(?,?,?,?)", (user, request_id.lower(), fingerprint, key))
+            result = public_pet(db, user, key)
+        rollback_files.pop_all()
+    return result
 
 
 @router.get("/pets/{pet_id}")
 def get_pet(pet_id: str, user: User):
     with connection() as db:
-        pet = pet_for(db, user, pet_id)
-        return {**dict(pet), **sample_label(db, pet)}
+        return public_pet(db, user, pet_id)
 
 
 @router.patch("/pets/{pet_id}")
@@ -142,8 +186,7 @@ def edit_pet(pet_id: str, data: PetName, user: User):
             "UPDATE pets SET name=?,updated_at=? WHERE id=?",
             (data.name.strip(), now(), pet_id),
         )
-        pet = pet_for(db, user, pet_id)
-        return {**dict(pet), **sample_label(db, pet)}
+        return public_pet(db, user, pet_id)
 
 
 @router.delete("/pets/{pet_id}")
@@ -172,7 +215,7 @@ def photos(pet_id: str, user: User):
         return [
             public_photo(r)
             for r in db.execute(
-                "SELECT * FROM photos WHERE pet_id=? ORDER BY created_at,id", (pet_id,)
+                "SELECT * FROM photos WHERE pet_id=? ORDER BY created_at,rowid", (pet_id,)
             )
         ]
 
@@ -182,7 +225,7 @@ def portrait(pet_id: str, user: User):
     with connection() as db:
         pet_for(db, user, pet_id)
         first = require(db.execute(
-            "SELECT id FROM photos WHERE pet_id=? ORDER BY created_at,id LIMIT 1",
+            "SELECT id FROM photos WHERE pet_id=? ORDER BY created_at,rowid LIMIT 1",
             (pet_id,),
         ).fetchone())
     try:
@@ -197,46 +240,62 @@ def portrait(pet_id: str, user: User):
     return Response(encoded.getvalue(), media_type="image/jpeg", headers={"Cache-Control": "private, no-store"})
 
 
+class PhotoData(NamedTuple):
+    data: bytes
+    sha: str
+    mime: str
+    quality: dict
+
+
+def read_photo(user, file):
+    limit("photos:" + user, 100, 3600)
+    data = bounded_upload(file.file, MAX_PHOTO)
+    mime, quality = inspect_photo(data)
+    return PhotoData(data, hashlib.sha256(data).hexdigest(), mime, quality)
+
+
+def remove_empty_photo_dir(folder):
+    try:
+        folder.rmdir()
+    except FileNotFoundError:
+        pass
+    except OSError as error:
+        # A concurrent upload may have committed just after this transaction rolled back.
+        if error.errno not in (errno.ENOTEMPTY, errno.EEXIST):
+            raise
+
+
+def insert_photo(db, user, pet_id, photo, rollback_files):
+    previous = db.execute("SELECT * FROM photos WHERE pet_id=? AND sha256=?", (pet_id, photo.sha)).fetchone()
+    if previous:
+        return public_photo(previous)
+    if db.execute("SELECT count(*) FROM photos WHERE pet_id=?", (pet_id,)).fetchone()[0] >= 12:
+        raise HTTPException(409, "A pet can have up to 12 photographs")
+    key = uid()
+    dest = base() / "photos" / pet_id / key
+    if not dest.parent.exists():
+        dest.parent.mkdir()
+        rollback_files.callback(remove_empty_photo_dir, dest.parent)
+    with dest.open("xb") as output:
+        rollback_files.callback(dest.unlink, missing_ok=True)
+        output.write(photo.data)
+    db.execute("INSERT INTO photos VALUES(?,?,?,?,?,?,?)",
+               (key, pet_id, photo.mime, photo.sha, len(photo.data), dump(photo.quality), now()))
+    audit(db, user, "photo.upload", key)
+    return public_photo(db.execute("SELECT * FROM photos WHERE id=?", (key,)).fetchone())
+
+
 @router.post("/pets/{pet_id}/photos", status_code=201)
 def upload_photo(pet_id: str, user: User, file: UploadFile = File(...)):
     with connection() as db:
         pet_for(db, user, pet_id)
-    limit("photos:" + user, 100, 3600)
-    data = bounded_upload(file.file, MAX_PHOTO)
-    sha = hashlib.sha256(data).hexdigest()
-    mime, quality = inspect_photo(data)
-    dest = None
-    try:
+    photo = read_photo(user, file)
+    with ExitStack() as rollback_files:
         with connection(True) as db:
             pet_for(db, user, pet_id)
-            previous = db.execute(
-                "SELECT * FROM photos WHERE pet_id=? AND sha256=?", (pet_id, sha)
-            ).fetchone()
-            if previous:
-                return public_photo(previous)
-            if (
-                db.execute(
-                    "SELECT count(*) FROM photos WHERE pet_id=?", (pet_id,)
-                ).fetchone()[0]
-                >= 12
-            ):
-                raise HTTPException(409, "A pet can have up to 12 photographs")
-            key = uid()
-            dest = base() / "photos" / pet_id / key
-            dest.parent.mkdir(exist_ok=True)
-            dest.write_bytes(data)
-            db.execute(
-                "INSERT INTO photos VALUES(?,?,?,?,?,?,?)",
-                (key, pet_id, mime, sha, len(data), dump(quality), now()),
-            )
-            audit(db, user, "photo.upload", key)
-            return public_photo(
-                db.execute("SELECT * FROM photos WHERE id=?", (key,)).fetchone()
-            )
-    except BaseException:
-        if dest:
-            dest.unlink(missing_ok=True)
-        raise
+            result = insert_photo(db, user, pet_id, photo, rollback_files)
+        rollback_files.pop_all()
+    return result
 
 
 @router.get("/pets/{pet_id}/photos/{photo_id}/file")

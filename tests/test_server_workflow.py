@@ -43,6 +43,62 @@ def image(columns=1, rows=1, color="#ab7552"):
     return buffer.getvalue()
 
 
+def test_atomic_pet_with_photo_is_private_and_retryable(client):
+    owner = signup(client)
+    other = signup(client, "outside@example.test")
+    client.cookies.clear()
+    fields = {"name": "小橘", "species": "cat", "request_id": "3f" * 16}
+    payload = image()
+    def submit(auth, data=fields, content=payload):
+        return client.post("/api/pets/with-photo", headers=auth, data=data, files={"file": ("cat.png", content)})
+
+    assert submit({}).status_code == 401
+    assert submit(owner, content=b"not a photo").status_code == 422
+    assert submit(owner, {**fields, "name": "   "}).status_code == 422
+    assert client.get("/api/pets", headers=owner).json() == []
+    assert not list((base() / "photos").iterdir())
+    with concurrent.futures.ThreadPoolExecutor(2) as pool:
+        responses = list(pool.map(lambda _: submit(owner), range(2)))
+    assert [r.status_code for r in responses] == [201, 201]
+    pet = responses[0].json()
+    assert responses[1].json() == pet
+    assert pet["name"] == fields["name"] and pet["habitat_status"] == "needs_standing_clip"
+    assert submit(owner, {**fields, "name": "另一个名字"}).status_code == 409
+    assert submit(owner, content=image(color="#eee111")).status_code == 409
+    path = "/api/pets/" + pet["id"]
+    assert client.get(path, headers=owner).json() == pet
+    assert client.get("/api/pets", headers=owner).json() == [pet]
+    photos = client.get(path + "/photos", headers=owner).json()
+    assert len(photos) == 1
+    assert client.get(photos[0]["url"], headers=owner).content == payload
+    assert client.get(path, headers=other).status_code == 404
+    assert client.get(photos[0]["url"], headers=other).status_code == 404
+    assert submit(other).json()["id"] != pet["id"]
+    assert client.delete(path + "/photos/" + photos[0]["id"], headers=owner).status_code == 200
+    assert client.get(path, headers=owner).json()["habitat_status"] == "needs_photo"
+    client.post(path + "/photos", headers=owner, files={"file": ("cat.png", payload)}).raise_for_status()
+    assert client.get(path, headers=owner).json()["habitat_status"] == "needs_standing_clip"
+
+
+def test_failure_after_photo_write_rolls_back_files_and_pet(client, monkeypatch):
+    from twin.server import pets
+    from fastapi import HTTPException
+
+    owner = signup(client)
+    original = pets.audit
+    def reject_photo(db, user, event, key):
+        if event == "photo.upload":
+            raise HTTPException(503, "Simulated failed write")
+        return original(db, user, event, key)
+    monkeypatch.setattr(pets, "audit", reject_photo)
+    result = client.post("/api/pets/with-photo", headers=owner,
+                         data={"name": "Moon", "species": "dog", "request_id": "51" * 16},
+                         files={"file": ("photo.png", image())})
+    assert result.status_code == 503
+    assert client.get("/api/pets", headers=owner).json() == []
+    assert not list((base() / "photos").iterdir())
+
+
 def test_home_routine_survives_layout_only_writes_and_rejoining(client):
     owner = signup(client)
     assert client.get("/api/world", headers=owner).json()["scene"] == "home"
@@ -95,6 +151,21 @@ def test_private_pet_portrait_follows_its_source_photo(client):
         assert tile.size == (192, 192) and not tile.getexif()
     client.delete(f"/api/pets/{pet}/photos/{photo['id']}", headers=owner).raise_for_status()
     assert client.get(url, headers=owner).status_code == 404
+
+
+def test_first_uploaded_photo_stays_first_with_same_second_timestamp(client, monkeypatch):
+    from twin.server import pets
+
+    monkeypatch.setattr(pets, "now", lambda: 1800000000)
+    owner = signup(client)
+    pet, first = create(client, owner)
+    url = f"/api/pets/{pet}"
+    portrait = client.get(url + "/portrait", headers=owner).content
+    monkeypatch.setattr(pets, "uid", lambda: "0" * 32)
+    second = client.post(url + "/photos", headers=owner, files={"file": ("second.png", image(color="#ffffff"))}).json()
+    assert second["created_at"] == first["created_at"] and second["id"] < first["id"]
+    assert [p["id"] for p in client.get(url + "/photos", headers=owner).json()] == [first["id"], second["id"]]
+    assert client.get(url + "/portrait", headers=owner).content == portrait
 
 
 def assessment():
@@ -186,6 +257,7 @@ def test_release_restore_and_isolation(client):
         client.get(f"/api/pets/{pet}/manifest", headers=owner).json()["animations"]
         == []
     )
+    assert client.get(f"/api/pets/{pet}", headers=owner).json()["habitat_status"] == "needs_standing_clip"
     asset = client.post(f"/api/jobs/{anim}/approve", headers=owner).json()["result"][
         "asset_id"
     ]
@@ -193,6 +265,7 @@ def test_release_restore_and_isolation(client):
         0
     ]
     assert clip["asset_id"] == asset
+    assert client.get(f"/api/pets/{pet}", headers=owner).json()["habitat_status"] == "ready"
     assert client.get(clip["metadata_url"], headers=owner).json()["frameCount"] == 4
     atlas = client.get(clip["sheet_url"], headers=owner)
     assert atlas.headers["cache-control"] == "private, no-store"
