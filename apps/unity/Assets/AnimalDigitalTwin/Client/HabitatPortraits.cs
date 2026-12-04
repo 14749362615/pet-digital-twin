@@ -95,7 +95,8 @@ namespace AnimalTwin
             {
                 var path = "/api/pets/" + Uri.EscapeDataString(id) + "/portrait";
                 var bytes = await account.Bytes("GET", path, null, 192 * 1024);
-                if (!this || !ReferenceEquals(owner, account) || generation != revision) return;
+                if (!this || !ReferenceEquals(owner, account) || generation != revision ||
+                    !entries.TryGetValue(id, out var active) || !ReferenceEquals(active, entry)) return;
                 if (!IsSmallJpeg(bytes)) throw new FormatException("Invalid portrait dimensions");
                 photo = new Texture2D(2, 2, TextureFormat.RGB24, false);
                 if (!ImageConversion.LoadImage(photo, bytes, true) || photo.width > 192 || photo.height > 192)
@@ -142,6 +143,12 @@ namespace AnimalTwin
                     oldest = item.Key;
             if (oldest == null) return;
             Release(entries[oldest]); entries.Remove(oldest);
+        }
+
+        public void Invalidate(string id)
+        {
+            if (!entries.TryGetValue(id, out var previous)) return;
+            Release(previous); entries.Remove(id);
         }
 
         static void Release(Entry entry)

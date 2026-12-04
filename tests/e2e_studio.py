@@ -52,9 +52,10 @@ def test_browser_from_registration_to_world(studio):
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(studio + "/#/register")
+        password = secrets.token_urlsafe(24)
         page.get_by_label("称呼").fill("观察员")
         page.get_by_label("邮箱").fill("observatory@example.test")
-        page.get_by_label("密码", exact=True).fill(secrets.token_urlsafe(24))
+        page.get_by_label("密码", exact=True).fill(password)
         page.get_by_role("button", name="创建账户").click()
         page.get_by_role("button", name="新建宠物").click()
         page.get_by_label("宠物名字").fill("Beagle")
@@ -63,6 +64,7 @@ def test_browser_from_registration_to_world(studio):
         page.locator('#upload input[type=file]').set_input_files(SAMPLE / "photo.jpg")
         page.get_by_role("button", name="上传照片").click()
         expect(page.get_by_role("button", name="质量详情")).to_be_visible()
+        modeling_url = studio + "/" + page.get_by_role("link", name="建模工作室").get_attribute("href")
 
         for kind, filename in (("analysis","analysis.json"),("master","master.png"),("views","views.png"),("animation","sources/idle-right.png")):
             if kind == "animation":
@@ -101,6 +103,14 @@ def test_browser_from_registration_to_world(studio):
         expect(page.get_by_label("Beagle")).to_be_checked()
         page.get_by_role("button", name="退出", exact=True).click()
         expect(page.get_by_role("heading", name="欢迎回来")).to_be_visible()
+        # The desktop client's link must return to this pet after a browser login.
+        desktop_link = browser.new_page(locale="zh-CN")
+        desktop_link.goto(modeling_url)
+        desktop_link.get_by_label("邮箱").fill("observatory@example.test")
+        desktop_link.get_by_label("密码", exact=True).fill(password)
+        desktop_link.get_by_role("button", name="进入工作室").click()
+        expect(desktop_link.get_by_role("heading", name="Beagle", exact=True)).to_be_visible()
+        expect(desktop_link.get_by_role("heading", name="真实照片")).to_be_visible()
         browser.close()
         assert errors == []
 

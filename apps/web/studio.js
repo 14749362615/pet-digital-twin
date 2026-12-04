@@ -50,7 +50,7 @@ const authForm = (register) =>
     ? "已有账户？ " + link("/login", "登录")
     : "第一次来？ " + link("/register", "注册账户")) +
   "</p></form>";
-function authPage(register) {
+function authPage(register, path) {
   app.innerHTML =
     '<header class="mast">' +
     brand +
@@ -65,7 +65,8 @@ function authPage(register) {
       body: Object.fromEntries(f),
     });
     user = result.user;
-    location.hash = "/pets";
+    if (path.startsWith("/pet/")) await render();
+    else location.hash = "/pets";
   });
   app.querySelector("#see-source").onclick = () =>
     dialog(
@@ -202,7 +203,7 @@ export async function render() {
   }
   if (run !== serial) return;
   if (!user) {
-    authPage(path === "/register");
+    authPage(path === "/register", path);
     return;
   }
   if (path === "/login" || path === "/register") {

@@ -52,7 +52,7 @@ def initialize():
         db.execute("PRAGMA journal_mode=WAL")
         db.execute("BEGIN IMMEDIATE")
         version = db.execute("PRAGMA user_version").fetchone()[0]
-        migrations = ("schema.sql", "schema_v2.sql", "schema_v3.sql", "schema_v4.sql")
+        migrations = ("schema.sql", "schema_v2.sql", "schema_v3.sql", "schema_v4.sql", "schema_v5.sql")
         if version > len(migrations):
             raise RuntimeError("Database schema is newer than this application")
         for index, filename in enumerate(migrations[version:], version + 1):
@@ -66,6 +66,15 @@ def initialize():
                     statement = ""
             if statement.strip():
                 raise RuntimeError(f"Incomplete migration statement in {filename}")
+            if filename == "schema_v5.sql":
+                for row in db.execute("SELECT id,pet_id FROM assets WHERE kind='animation'"):
+                    path = base() / "assets" / row["pet_id"] / row["id"] / "manifest.json"
+                    try:
+                        meta = json.loads(path.read_bytes())
+                    except (FileNotFoundError, ValueError):
+                        continue
+                    if isinstance(meta, dict) and isinstance(meta.get("startPose"), str):
+                        db.execute("UPDATE assets SET start_pose=? WHERE id=?", (meta["startPose"], row["id"]))
             db.execute(f"PRAGMA user_version={index}")
         db.commit()
     except BaseException:

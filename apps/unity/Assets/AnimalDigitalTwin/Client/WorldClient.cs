@@ -59,6 +59,20 @@ namespace AnimalTwin
             ResetObservationCamera();
             if (rememberAddress) PlayerPrefs.SetString(ServerPreference.Key, address);
         }
+        void OpenModelingStudio(string petId)
+        {
+            Application.OpenURL(new Uri(api.Origin, "/#/pet/" + Uri.EscapeDataString(petId) + "/model").AbsoluteUri);
+        }
+
+        void OpenStudioRegistration()
+        {
+            try
+            {
+                using (var server = new WorldApi(address))
+                    Application.OpenURL(new Uri(server.Origin, "/#/register").AbsoluteUri);
+            }
+            catch (ArgumentException ex) { status = ClientErrors.ForDisplay(ex, "请先填写有效的服务地址。"); }
+        }
         async Task Refresh()
         {
             if (signedIn) await Flush();
@@ -203,6 +217,7 @@ namespace AnimalTwin
         }
         void ClearSession()
         {
+            ResetPetPhotoForm();
             SaveScalePreferences();
             ClearResidents(); placements.Clear(); problems.Clear(); pets = Array.Empty<PetInfo>();
             selected = null; signedIn = false; api?.Dispose(); api = null;

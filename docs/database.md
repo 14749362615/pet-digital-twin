@@ -2,6 +2,8 @@
 
 API 和 Worker 共享 `TWIN_DATA_DIR`。缺省目录为 `var`。SQLite 将元数据写入 `twin.sqlite3`，启用外键和 WAL。照片与生成文件只保存在私有子目录。生产反向代理应只公开 API 与 Web 入口。
 
+迁移 v5 将已有动画清单的起始姿势写入 `assets.start_pose`。对已发布且从站姿开始的动作建立索引后，账户的宠物列表即可直接查询入住条件。`pet_photo_creations` 按账户和请求号保存首张照片建档的输入摘要与宠物 ID，供客户端断线后重试。
+
 ## 表与关联
 
 | 表 | 内容与约束 |
