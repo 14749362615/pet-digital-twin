@@ -17,3 +17,14 @@ apps/unity/[Uu]ser[Ss]ettings/
 apps/unity/*.csproj
 apps/unity/*.sln
 apps/unity/.vs/
+
+# Local credentials, runtime databases and editor metadata
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+.ruff_cache/
+.vscode/
+.idea/

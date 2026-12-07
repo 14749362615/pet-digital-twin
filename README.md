@@ -1,48 +1,112 @@
-# 栖野 · AI 动物数字孪生工作室
+# 栖野 · AI 宠物数字孪生
 
-栖野将真实猫狗照片转为可长期保存的像素角色。网页工作室管理照片、身份档案、母图、四向参考和动作版本。Windows 客户端里，每只宠物根据近期经历、可用家具与本地昼夜节律在住宅中自主活动，也可以切换至草地和果园。
+从真实猫狗照片建立专属数字档案，让宠物在像素住宅里自然生活。
 
-![Windows 客户端实拍，猫在窗边观察，比格犬回家后在蓝碗旁喝水](apps/unity/Verification/home-habitat.png)
+栖野包含照片与资产管理工作室、AI 图像处理流水线和中文 Windows 客户端。每只宠物拥有独立身份、外观、动作版本与作息记录。上传照片后，可以逐步确认形象、生成多角度参考与动作，再把审核通过的宠物放入住宅、草地或果园。
 
-## 启动工作室
+![栖野 Windows 客户端中的猫狗住宅](apps/unity/Verification/home-habitat.png)
 
-安装 Docker Compose v2，进入工程根目录执行以下命令。初次启动会创建数据卷并迁移数据库。默认地址仅绑定本机。
+## 项目特色
+
+- **从真实照片出发**。支持猫和狗，上传多角度照片，检查照片质量，记录毛色、花纹、脸型与体型等身份特征。
+- **中文原生客户端**。在住宅底部直接添加宠物、选择本机照片和补充照片，通过真实照片头像找到自己的宠物。
+- **宠物自主生活**。结合近期睡眠、饮食、饮水、活动量、昼夜节律和家具可达性，按权重选择下一段行为。
+- **连续动作表现**。走向目标后衔接坐下、趴卧、蜷起与睡眠，支持醒来、舔爪、洗脸、进食、饮水和四向走动。
+- **围绕宠物取景**。邻近宠物可同框观察，点头像平滑切换，支持全屋视角、自由移动和独立体型倍率调节。
+- **保存长期经历**。保存位置、当前行为、预计结束时间和每只宠物独立的随机状态，支持离线推进与跨午夜休息。
+- **资产可预览、审核与追溯**。保留来源照片、生成参考、提示词、动作版本、图集、逐帧时长及文件校验信息。
+- **账户独立管理**。照片与生成资产按账户授权访问，世界保存采用版本检查和冲突合并。
+
+## 快速体验
+
+安装 Docker 和 Docker Compose v2，在项目目录执行：
 
 ```sh
 docker compose up --build -d --wait
 ```
 
-打开 [本地工作室](http://127.0.0.1:8000) 注册账户。服务状态见 [健康检查](http://127.0.0.1:8000/api/health)，接口和请求示例见 [交互式 API 文档](http://127.0.0.1:8000/api/docs)。
+打开 [本地工作室](http://127.0.0.1:8000)，注册自己的账户。
 
-## 体验已审核样例
-
-完成注册后，在工程目录运行以下命令，按提示输入刚创建的账户。此流程使用公开授权照片和本项目实际生成的图像，可在没有模型密钥的环境运行。命令会把猫和狗的已审核版本加入该账户，并校验重新处理得到的图集。
+项目附带虎斑猫「切尔西」与比格犬的公开样例，包括 **32 组已审核动作、206 帧动画**。用以下命令按提示输入刚注册的账户，即可导入样例：
 
 ```sh
 docker compose exec api python scripts/sample.py
 ```
 
-在网页的「虚拟世界」页面下载 Windows 客户端，解压整个 ZIP 后启动 `PetHabitat.exe`，用同一账户登录。默认连接本机 8000 端口。美术样例包括 32 个已审核动作版本，共 206 帧，两只宠物均支持四向走动、进食和饮水。动作目录 v2 提供 37 个动作。[本地客户端压缩包](apps/web/downloads/PetHabitat-Windows.zip)
+公开样例可直接使用，无需配置 AI 模型密钥。导入后，从工作室的「虚拟世界」下载 Windows 客户端，解压完整 ZIP 并运行 `PetHabitat.exe`，使用同一账户登录。
+
+也可以直接下载仓库中的 [Windows 客户端 ZIP](apps/web/downloads/PetHabitat-Windows.zip)。本机服务地址为 `http://127.0.0.1:8000`。
 
 ## 建立自己的宠物
 
-1. 在 Windows 住宅底部点「添加宠物」，输入名字、选猫或狗，再选择真实照片提交。头像会出现在底部宠物栏，打开详情可补充照片。也可在网页「我的宠物」建档并上传照片。
-2. 在「建模工作室」发起照片分析，在「生成记录」查看结果和无法确认的特征。确认身份后生成母图，再确认母图并生成四面参考。
-3. 在「动作实验室」选择物种动作和朝向。完成的精灵图会经过切帧、对齐、检测和预览生成，进入审核。可以修复单帧、编排动作或切换已确认的历史版本。
-4. 在「虚拟世界」选择场景和宠物，再在客户端载入。方向图和动作按已审核资产提供；新建或更新宠物后可以刷新客户端。
+1. 在 Windows 客户端底部点「添加宠物」，填写名字，选择猫或狗，并上传照片。首张照片用于头像，宠物详情支持继续补充照片。网页「我的宠物」也可以建档和上传。
+2. 进入「建模工作室」分析照片，确认身份特征，再生成并审核标准形象和四面参考图。
+3. 在「动作实验室」选择动作及朝向，生成后预览动画，确认动作并发布。
+4. 回到客户端刷新，选择宠物并「加入栖息地」，开始观察自然活动。
 
-部署端自动生成需要在 `.env` 中配置 `OPENAI_API_KEY`、`OPENAI_VISION_MODEL` 和 `OPENAI_IMAGE_MODEL`，然后重新启动 Compose。复制 [.env.example](.env.example) 可获得配置清单。分析通过官方 Responses 接口发送照片，生成通过官方图像编辑接口发送照片与角色参考。照片分析与美术生成由独立 worker 执行。已经通过内置工具生成的图片可在工作室导入到同一处理链。
+照片支持 JPEG、PNG 和单帧 WebP，每张最多 12 MiB，每只宠物最多保存 12 张。文件去重与建档请求重试由服务端处理。
 
-## 本地开发与测试
+### 配置 AI 服务
 
-本机开发使用 uv、Python 3.12 和浏览器原生 ES 模块。前端由 API 同源提供服务，直接编辑 `apps/web` 即可。以下命令在工程根目录执行。
+将 `.env.example` 复制为 `.env`，填写账户可用的模型标识：
+
+```dotenv
+OPENAI_API_KEY=your-api-key
+OPENAI_VISION_MODEL=your-vision-model
+OPENAI_IMAGE_MODEL=your-image-model
+```
+
+视觉理解模型通过 Responses API 分析照片，支持参考图的图像生成模型通过 Images Edits API 生成形象和动作。任务由独立 worker 执行，并保留审核与版本记录。
+
+配置完成后重新执行：
+
+```sh
+docker compose up --build -d --wait
+```
+
+## 客户端操作
+
+| 操作 | 使用方式 |
+| --- | --- |
+| 观察一只宠物 | 点底部头像或画面中的宠物 |
+| 查看住宅 | 点「查看全屋」，用方向键或 WASD 平移，滚轮缩放 |
+| 恢复宠物取景 | 点「回到宠物」 |
+| 调整体型 | 选中宠物，拖动右侧「体型倍率」，可在 0.50–10.00 倍间调整 |
+| 精细调整 | 使用「−0.01」「+0.01」，设置按宠物分别保存 |
+| 管理场景与动作 | 点「更多」，切换住宅、草地、果园，控制自主活动和手动动作 |
+| 指定走动目标 | 右键点击可到达的地面 |
+
+右上角按本地时间显示 24 小时制时钟。钟点平滑影响行为概率，每只宠物会结合自身近期经历作出选择。
+
+![猫狗同地面站姿](apps/unity/Verification/home-standing-scale.png)
+
+## 技术组成
+
+| 部分 | 技术与职责 |
+| --- | --- |
+| 网页工作室 | 原生 JavaScript ES Modules，管理账户、照片、身份、生成任务与资产 |
+| API 服务 | Python、FastAPI、SQLite，提供鉴权、任务、资源与世界状态接口 |
+| 后台任务 | 独立 Python worker，处理模型调用、切帧、对齐、质量检查与发布 |
+| 动画流水线 | Pillow，输出 PNG 序列、图集、GIF 预览与版本化 JSON 清单 |
+| Windows 客户端 | 团结引擎 1.11.2 / 2022.3.62t19，播放像素动画、模拟日常行为与住宅交互 |
+| 部署 | Docker Compose，共享持久化数据卷 |
+
+## 开发与验证
+
+本机开发使用 Python 3.12 与 uv：
 
 ```sh
 uv sync --frozen
 uv run --frozen python scripts/dev.py
 ```
 
-已建立 `.env` 时可使用 `uv run --frozen --env-file .env python scripts/dev.py`。默认端口 8000，可用 `--port 8001` 与 Compose 并行运行。服务和 worker 在终端退出时一并停止。
+服务默认运行在 8000 端口。也可通过 `--port 8001` 启动独立开发实例。使用本地模型配置时执行：
+
+```sh
+uv run --frozen --env-file .env python scripts/dev.py
+```
+
+运行服务与浏览器测试：
 
 ```sh
 uv run --frozen pytest -q
@@ -50,18 +114,30 @@ uv run --frozen playwright install chromium
 uv run --frozen pytest tests/e2e_studio.py -q
 ```
 
-也可设置 `TWIN_BROWSER_CHANNEL=chrome` 复用已安装的 Chrome。浏览器验收会在独立临时目录启动 API 和 worker，实际操作注册、照片上传、审核、帧预览、下载及世界状态保存。Unity 使用团结引擎 1.11.2 / 2022.3.62t19。Windows 上从工程重建 ZIP 可执行 `./scripts/package-client.ps1 -Build`。
+使用团结引擎打开 `apps/unity`，或在 Windows PowerShell 中构建客户端：
 
-运行 `uv run --frozen python scripts/release.py` 可将源码、锁文件、公开样例、文档和已构建的 Windows 客户端打包到 `dist/animal-digital-twin-0.1.0.zip`。发行脚本按固定清单选取文件，个人数据和本机配置位于发行目录之外。
+```powershell
+./apps/unity/scripts/editor.ps1 -Task test
+./scripts/package-client.ps1 -Build
+```
 
-## 工程与交付说明
+使用 `TUANJIE_EDITOR` 指定编辑器可执行文件。完整发行包可通过 `uv run --frozen python scripts/release.py` 生成。
 
-| 模块 | 实现或说明 |
+## 工程导航
+
+| 内容 | 入口 |
 | --- | --- |
-| 网页、API、异步作业 | [网页工作室](apps/web)、[服务实现](twin/server)、[API 说明](docs/api.md) |
-| 照片理解和图像生成 | [Provider 和提示词管理](twin/generation)、[美术规范与生成说明](docs/generation-and-art.md) |
-| 帧提取、对齐、GIF 和导出 | [处理流水线](twin/pipeline)、[动画格式](docs/animation-assets.md) |
-| 实时客户端、状态机和自然行为 | [Unity 工程](apps/unity)、[构建和联调说明](docs/unity.md) |
-| 架构、存储与部署 | [架构决策](docs/architecture.md)、[数据库与迁移](docs/database.md)、[部署与备份](docs/operations.md) |
-| 样例、审核和已知限制 | [来源与许可](resources/samples/README.md)、[逐动作验收](docs/sample-qa.md)、[交付验证](docs/verification.md) |
+| 网页与服务 | [apps/web](apps/web) · [twin/server](twin/server) |
+| AI 生成与动画处理 | [twin/generation](twin/generation) · [twin/pipeline](twin/pipeline) |
+| Unity 工程 | [apps/unity](apps/unity) |
+| HTTP 接口 | [接口文档](docs/api.md) |
+| 客户端构建与自然行为 | [Unity 文档](docs/unity.md) |
+| 美术与动画格式 | [生成说明](docs/generation-and-art.md) · [动画格式](docs/animation-assets.md) |
+| 部署、数据与备份 | [部署说明](docs/operations.md) · [数据库](docs/database.md) |
+| 样例来源与动画验收 | [样例说明](resources/samples/README.md) · [验收记录](docs/sample-qa.md) |
 
+## 开源许可与致谢
+
+项目原创代码采用 [MIT License](LICENSE)。公开照片、字体、生成美术及客户端依赖的来源和许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+欢迎提交 Issue 和 Pull Request，参与宠物行为、动画质量、客户端体验和生成流水线的改进。
