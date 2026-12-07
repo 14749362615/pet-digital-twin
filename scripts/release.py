@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     ".gitignore", ".dockerignore", ".env.example", ".python-version", "pyproject.toml",
     "uv.lock", "Dockerfile", "compose.yaml", "README.md", "CHANGELOG.md",
+    "LICENSE", "THIRD_PARTY_NOTICES.md",
 )
 DIRECTORIES = (
     "apps/web", "apps/unity/Assets", "apps/unity/ProjectSettings", "apps/unity/Packages",
